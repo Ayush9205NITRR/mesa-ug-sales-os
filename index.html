@@ -588,12 +588,8 @@
           <div id="mgr-funnel"></div>
         </div>
         <div class="space-y-2">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="eyebrow">2 &middot; WhatsApp Dashboard (Admin Only) &middot; Template Type --&gt; Stage</span>
-            <span class="badge-neutral">Click Any Template Row --&gt; Copy, Trigger &amp; Reverse-Map</span>
-          </div>
+          <span class="eyebrow">2 &middot; WhatsApp Dashboard (Admin Only) &middot; Template Type --&gt; Stage</span>
           <div id="mgr-wa" class="overflow-x-auto"></div>
-          <div id="mgr-wa-inspect"></div>
         </div>
         <div class="space-y-2 max-w-xl">
           <span class="eyebrow">3 &middot; Calling Rules (Floor-Wide &middot; Edit Here)</span>
@@ -1489,44 +1485,17 @@
 
     // ---------------- WHATSAPP DASHBOARD (ADMIN / MANAGER ONLY) ----------------
     // Template Type (WABA category) --> Stage it fires at. Queue = CSV leads sitting at that trigger right now.
-    var WA_SELECTED = "T1";
     var WA_TPL = [
-      { code:"T1", type:"Utility + Quick-Reply", name:"WA-1 · Instant Intro + Senior Proof", stg:"1", trig:"1a/1b · Assigned (T+0s)", pos:["1a","1b"],
-        rev:"Tap --> Opens 24h Window · Fail --> Invalid Number",
-        rule:"Quick-Reply buttons ('Confirm Slot' / 'Quick Question') open 24h free-form window at 0 spam risk.",
-        copy:"Hi {Name} — welcome to Mesa UG! Spotted you're from {School} ({City}) — {Senior_Name} from your school chain is building a venture here (mesaschool.co/ug/class-profile). Tap [Confirm {Slot}] or [Have a Question] before our admissions call!" },
-      { code:"T2", type:"Utility + Quick-Reply", name:"WA-DNP1 · Call-Excitement Hook", stg:"2", trig:"2a · Attempt 1 Missed", pos:["2a"],
-        rev:"Student Reply --> Auto-Moves 2a to 3a Callback",
-        rule:"Builds curiosity around same-school Class Profile overlap instead of nagging 'Why didn't you pick up?'.",
-        copy:"Hey {Name} — {BD} here from Mesa Admissions! Tried ringing you — noticed a cool overlap between {School} and two founders in our UG Class Profile + had 1 quick question on your form. Tap [Ring Me @ 6:30 PM] or [Tomorrow Evening]!" },
-      { code:"T3", type:"Marketing", name:"WA-DNP2 · Alumni Clip & Stop Rule (+ Email Fallback)", stg:"2", trig:"2b · Attempt 2 Missed (Last Try Left)", pos:["2b"],
-        rev:"Reply --> 3a Callback · Else Hard Stop @ Low Score",
-        rule:"Hard guardrail: Low-score 2b leads stop manual dialing here so WABA quality stays High/Green.",
-        copy:"Hi {Name} — dropping a 60-sec clip on how Mesa UG freshmen cumulatively crossed ₹2 Cr+ in real Year-1 venture revenue. Since we keep cohorts small, I won't spam your phone — reply w/ a good time if you'd like to chat before {Slot}!" },
-      { code:"T4", type:"Session (24h Free-Form)", name:"WA-2 · Post-Call AI Note (Alumni + MSAT Gate)", stg:"3,4", trig:"3a / 4a · Connected / QC Done", pos:["3a","3b","3c","4a","4b"],
-        rev:"Reply / Click --> Advances 4b to 5a Ready for Invite",
-        rule:"Sent inside open 24h window as plain human text signed by assigned BD — 0 template cap.",
-        copy:"Hi {Name} — loved our chat around {Exam_Route}! Sharing {Senior_Name}'s Class Profile journey + why Mesa's MSAT only unlocks after attending the live session. Keep 3 sharp questions ready for {Slot}!" },
-      { code:"T6", type:"Utility", name:"WA-3 · Session Scheduled Reminder", stg:"5", trig:"5b · T-2h Before Session", pos:["5b"],
-        rev:"Confirms 5b Attendance Intent · Flags Reschedules",
-        rule:"Utility category bypasses Meta marketing frequency caps — lands reliably 2 hrs before Zoom.",
-        copy:"Quick reminder {Name} — your Mesa UG Info Session with Shreya Ghosh is scheduled in 2 hours ({Slot}). Have your laptop/notes handy — live attendance unlocks your MSAT window!" },
-      { code:"T7", type:"Utility", name:"WA-4 · Session Has Started (Join Link)", stg:"5", trig:"5b · T-0m Zoom Goes Live", pos:["5b"],
-        rev:"Link Click --> 6 Joined · >=30m --> 7a Attended ✓",
-        rule:"Direct personal Zoom Registrant join URL (zero second registration form!).",
-        copy:"We're LIVE {Name}! Shreya Ma'am has just started the Mesa UG Session — tap your 1-click personal join link right here: [Join Zoom Now ->]" },
-      { code:"T8", type:"Utility", name:"WA-5 · Post-Session MSAT Unlock (+ Email)", stg:"7", trig:"7a · Attended >=30m Verified", pos:["7a"],
-        rev:"MSAT Link Click --> MSAT Started ✓",
-        rule:"Triggered automatically by Zoom attendance webhook (>=30m) — gates MSAT strictly to serious attendees.",
-        copy:"Great seeing you stay through tonight's session, {Name}! Your MSAT Application Window is now unlocked for the next 48 hours (before this cycle's applicant pool widens): [Book MSAT Slot ->]" },
-      { code:"R1", type:"Marketing", name:"Reheat · Out-of-Funnel / Low Score Drop", stg:"out", trig:"Out · 3/3 Attempts or 72h (Never Connected)", pos:["out"],
-        rev:"Inbound Reply --> Reverse-Maps to BD (Back to 1b Ready)",
-        rule:"1 automated AiSensy drop only — no manual dials after 3/3 or 72h. Excludes Marked NI.",
-        copy:"Hi {Name} — Mesa UG is a selective Top 1% builder cohort · Scholarships up to 75% on tuition. Reply here if you'd like a quick call before the next session!" }
+      { code:"T1", type:"Utility + Quick-Reply", name:"WA-1 · Instant Intro + Senior Proof", stg:"1", trig:"1a/1b · Assigned (T+0s)", pos:["1a","1b"] },
+      { code:"T2", type:"Utility + Quick-Reply", name:"WA-DNP1 · Call-Excitement Hook", stg:"2", trig:"2a · Attempt 1 Missed", pos:["2a"] },
+      { code:"T3", type:"Marketing", name:"WA-DNP2 · Alumni Clip & Stop Rule (+ Email Fallback)", stg:"2", trig:"2b · Attempt 2 Missed (Last Try Left)", pos:["2b"] },
+      { code:"T4", type:"Session (24h Free-Form)", name:"WA-2 · Post-Call AI Note (Alumni + MSAT Gate)", stg:"3,4", trig:"3a / 4a · Connected / QC Done", pos:["3a","3b","3c","4a","4b"] },
+      { code:"T6", type:"Utility", name:"WA-3 · Session Scheduled Reminder", stg:"5", trig:"5b · T-2h Before Session", pos:["5b"] },
+      { code:"T7", type:"Utility", name:"WA-4 · Session Has Started (Join Link)", stg:"5", trig:"5b · T-0m Zoom Goes Live", pos:["5b"] },
+      { code:"T8", type:"Utility", name:"WA-5 · Post-Session MSAT Unlock (+ Email)", stg:"7", trig:"7a · Attended >=30m Verified", pos:["7a"] },
+      { code:"R1", type:"Marketing", name:"Reheat · Out-of-Funnel / Low Score Drop", stg:"out", trig:"Out · 3/3 Attempts or 72h (Never Connected)", pos:["out"], }
     ];
     var WA_COLS = [["1","1 · Assigned"],["2","2 · Tapped"],["3","3 · Connected"],["4","4 · Quality Conv"],["5","5 · Registered"],["6","6 · Joined"],["7","7 · Attended"],["out","Out of Active Funnel"]];
-
-    function pickWaTpl(code) { WA_SELECTED = code; refreshDashboard(); }
 
     function renderWaDashboard(all) {
       var posCnt = {};
@@ -1543,8 +1512,7 @@
         body += '<tr style="background:#F8FAFC;"><td colspan="' + (WA_COLS.length + 6) + '" class="font-extrabold text-[#6E1419] uppercase text-[10.5px]">' + ty + '</td></tr>';
         WA_TPL.filter(function(t){ return t.type === ty; }).forEach(function(t) {
           var q = t.pos.reduce(function(a, k){ return a + (posCnt[k] || 0); }, 0), stgs = t.stg.split(',');
-          var sel = WA_SELECTED === t.code;
-          body += '<tr onclick="pickWaTpl(\'' + t.code + '\')" class="cursor-pointer"' + (sel ? ' style="background:#FFF8F6;"' : '') + '>' +
+          body += '<tr>' +
             '<td><div class="font-extrabold text-slate-900 whitespace-nowrap">' + t.code + ' &middot; ' + t.name + '</div></td>' +
             '<td><span class="badge-neutral">' + t.trig + '</span></td>' +
             WA_COLS.map(function(c) {
@@ -1556,12 +1524,6 @@
       });
       document.getElementById('mgr-wa').innerHTML = '<table class="data-tbl">' + '<thead>' + head + '</thead><tbody>' + body + '</tbody></table>' +
         '<div class="text-[10.5px] text-slate-500 pt-1">Cell = Leads Sitting @ Trigger Right Now (CSV, Filters Applied) = Is Template Ki Queue &middot; Sent / Delivered / Read / Replied --&gt; AiSensy Webhook Se Aayega (CSV Mein WA Data Nahi Hai) &middot; T5 = Email Only (Not Shown)</div>';
-      var t = WA_TPL.filter(function(x){ return x.code === WA_SELECTED; })[0] || WA_TPL[0];
-      document.getElementById('mgr-wa-inspect').innerHTML =
-        '<div class="rounded-xl border border-emerald-300 bg-emerald-50/40 p-3.5 text-xs space-y-1.5">' +
-          '<div class="flex flex-wrap items-center justify-between gap-2"><span class="font-extrabold text-emerald-950">Selected Template Flow: ' + t.code + ' &middot; ' + t.name + ' (' + t.type + ')</span><span class="badge-good">Reverse-Maps: ' + t.rev + '</span></div>' +
-          '<div class="text-slate-700"><strong>Trigger:</strong> ' + t.trig + ' &middot; <strong>Operational Rule:</strong> ' + t.rule + '</div>' +
-          '<pre class="p-2.5 rounded-lg bg-white border border-emerald-200 text-[11px] text-slate-800 whitespace-pre-wrap font-sans">' + t.copy + '</pre></div>';
     }
 
     // ---------------- MANAGER ----------------
