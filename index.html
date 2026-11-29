@@ -865,7 +865,7 @@
         copy:"Hi {Name} — loved our chat around {Exam_Route}! Sharing {Senior_Name}'s Class Profile journey + why Mesa's MSAT (<4% acceptance) only unlocks after attending the live session. Keep 3 sharp questions ready for {Slot}!"
       },
       {
-        code:"T5", name:"Email-1 + Google Calendar Invite (.ics)", ch:"Personal Email + GCal API (shreya@)", trig:"4a / 5a · Session Registered",
+        code:"T5", name:"Email-1: Google Calendar Invite (.ics)", ch:"Personal Email + GCal API (shreya@)", trig:"4a / 5a · Session Registered",
         baseFactor:0.58, deliv:0.98, seen:0.76, repl:0.64, clk:0.52, blk:"0.1%",
         revMap:"GCal RSVP = Accepted --> Auto-Flips 5a to 5b Cal Added ✓",
         adminNote:"Fixes the old unknown-sender ug@ quarantine bug by sending 1-tap GCal RSVP from shreya@mesaschool.co.",
@@ -1440,7 +1440,7 @@
                 '<div class="text-slate-700">&bull; <strong>1 Consistent GCal Organizer:</strong> <code>shreya@mesaschool.co</code> (replaces <code>ug@</code>) --&gt; RSVP webhook auto-reverse-maps <code>5a Invite Sent --&gt; 5b Cal Invite Added ✓</code>.</div>' +
               '</div>' +
             '</div>';
-          document.getElementById('tpl-matrix-heading').textContent = 'Admin / Manager View — All Templates (Rows T1–T8) × Delivery & Reverse-Mapped Stage Columns (' + scopeLabel + ')';
+          document.getElementById('tpl-matrix-heading').textContent = 'Admin / Manager View — All Templates (Rows T1–T8) × Delivery & Reverse-Mapped Stage Columns · ' + scopeLabel;
         } else {
           document.getElementById('waba-arch-strip').innerHTML =
             '<div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5 flex flex-wrap items-center justify-between gap-2 text-[11px]">' +
@@ -1466,7 +1466,7 @@
             : '<button onclick="event.stopPropagation();this.textContent=\'Queued (' + actionableGap + ') ✓\'" class="px-2.5 py-1 rounded-lg bg-[#370C0E] text-[#FBF4D7] text-[10.5px] font-bold cursor-pointer whitespace-nowrap">&#9889; ' + T.bdAction + ' (' + actionableGap + ')</button>';
 
           return '<tr onclick="pickTemplateRow(' + idx + ')" class="cursor-pointer"' + selStyle + '>' +
-            '<td><div class="font-extrabold text-slate-900">' + T.code + ' &middot; ' + T.name.split(': ')[1] + '</div><div class="text-[10px] text-slate-500">' + T.ch + '</div></td>' +
+            '<td><div class="font-extrabold text-slate-900">' + T.code + ' &middot; ' + (T.name.split(': ')[1] || T.name) + '</div><div class="text-[10px] text-slate-500">' + T.ch + '</div></td>' +
             '<td><span class="badge-neutral">' + T.trig + '</span></td>' +
             '<td class="num font-bold">' + sent + '</td>' +
             '<td class="num">' + del + ' <span class="text-slate-500">(' + pct(del, sent) + ')</span></td>' +
