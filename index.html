@@ -1159,7 +1159,13 @@
     var OPEN_STAGE = null, OPEN_SUB = null;
 
     // Stage-to-stage conversion targets (editable assumptions)
-    var STAGE_TARGET = { 2: 0.90, 3: 0.40, 4: 0.50, 5: 0.60, 6: 0.70, 7: 0.70 };
+    // Stage-to-stage conversion targets = variables set by the manager (null = not set)
+    var STAGE_TARGET = { 2: null, 3: null, 4: null, 5: null, 6: null, 7: null };
+    function setStageTarget(n, v) {
+      var x = parseFloat(v);
+      STAGE_TARGET[n] = (v === '' || isNaN(x)) ? null : Math.max(0, Math.min(100, x)) / 100;
+      refreshDashboard();
+    }
 
     var STAGES = [
       { n:1, t:"Assigned (Active)",     src:"Assignment Timer" },
@@ -1312,7 +1318,7 @@
       var html = '<div class="sub-card p-3 space-y-1">';
       STAGES.forEach(function(st, i) {
         var n = F.reached[st.n], prev = i ? F.reached[STAGES[i - 1].n] : null, tgt = STAGE_TARGET[st.n];
-        var conv = (prev !== null && prev) ? n / prev : null, bad = conv !== null && tgt && conv < tgt;
+        var conv = (prev !== null && prev) ? n / prev : null, hasT = tgt !== null && tgt !== undefined, bad = conv !== null && hasT && conv < tgt;
         var open = OPEN_STAGE === st.n, w = n ? Math.max(1.5, n / max * 100) : 0;
         var skipNote = (st.n === 5 && n > F.reached[4]) ? '<span class="badge-watch num">' + (n - F.reached[4]) + ' Self-Reg Without Call</span>' : '';
         html += '<button onclick="openStage(' + st.n + ')" class="w-full text-left rounded-lg px-2 py-1.5 cursor-pointer ' + (open ? 'bg-[#FFF8F6] ring-1 ring-[#370C0E]' : 'hover:bg-slate-50') + '">' +
@@ -1320,7 +1326,7 @@
             '<div class="col-span-12 sm:col-span-4"><div class="font-extrabold text-slate-900 text-[12px]">' + (open ? '&#9662; ' : '&#9656; ') + st.n + ' &middot; ' + st.t + '</div><div class="text-[10px] text-slate-500">Auto: ' + st.src + '</div></div>' +
             '<div class="col-span-7 sm:col-span-5"><div class="h-3 rounded bg-slate-100 overflow-hidden"><div class="h-3 rounded" style="width:' + w + '%;background:' + (bad ? '#9F1239' : '#370C0E') + ';"></div></div>' + skipNote + '</div>' +
             '<div class="col-span-5 sm:col-span-3 text-right"><span class="num text-sm font-extrabold">' + fmtN(n) + '</span>' +
-              (conv !== null ? ' <span class="num text-[10.5px] font-bold ' + (bad ? 'text-rose-700' : 'text-emerald-700') + '">' + pc(n, prev) + '</span><span class="num text-[10px] text-slate-500"> / ' + Math.round(tgt * 100) + '%</span>' : (i ? ' <span class="num text-[10px] text-slate-500">— (0 Above)</span>' : ' <span class="text-[10px] text-slate-500">Pool</span>')) +
+              (conv !== null ? ' <span class="num text-[10.5px] font-bold ' + (!hasT ? 'text-slate-700' : (bad ? 'text-rose-700' : 'text-emerald-700')) + '">' + pc(n, prev) + '</span><span class="num text-[10px] text-slate-500"> / ' + (hasT ? Math.round(tgt * 100) + '%' : 'Target: —') + '</span>' : (i ? ' <span class="num text-[10px] text-slate-500">— (0 Above)</span>' : ' <span class="text-[10px] text-slate-500">Pool</span>')) +
               '<div class="num text-[10px] text-slate-500">Sitting Now: ' + F.now[st.n] + '</div></div>' +
           '</div></button>';
         if (open) {
@@ -1382,13 +1388,15 @@
       }).join('');
       document.getElementById('exec-rot-total').textContent = rotTot + ' Rotting';
 
-      // Where I'm stuck = worst stage conversion vs target
-      var worst = null;
+      // Where I'm stuck = worst conversion vs target (targets set) OR the biggest drop (no targets set)
+      var worst = null, useT = Object.keys(STAGE_TARGET).some(function(k){ return STAGE_TARGET[k] !== null; });
       STAGES.forEach(function(st, i) {
         if (!i) return;
         var prev = F.reached[STAGES[i - 1].n]; if (!prev) return;
-        var conv = F.reached[st.n] / prev, g = conv / STAGE_TARGET[st.n];
-        if (g < 1 && (!worst || g < worst.g)) worst = { g:g, from:STAGES[i - 1].t, to:st.t, conv:conv, tgt:STAGE_TARGET[st.n], n:F.reached[st.n], prev:prev };
+        var conv = F.reached[st.n] / prev, t = STAGE_TARGET[st.n];
+        if (useT && t === null) return;
+        var g = useT ? (t ? conv / t : 1) : conv;
+        if ((useT ? g < 1 : true) && (!worst || g < worst.g)) worst = { g:g, from:STAGES[i - 1].t, to:st.t, conv:conv, tgt:t, n:F.reached[st.n], prev:prev };
       });
       document.getElementById('exec-target-strip').innerHTML =
         '<div class="grid grid-cols-1 lg:grid-cols-12 gap-2">' +
@@ -1398,7 +1406,7 @@
             '<div class="text-[10.5px] font-bold text-[#D9B25B] num">' + rulesText() + '</div></div>' +
           '<div class="lg:col-span-5 rounded-xl p-3 border-2 ' + (worst ? 'border-rose-300 bg-rose-50' : 'border-emerald-300 bg-emerald-50') + ' space-y-0.5">' +
             '<div class="text-[10px] font-extrabold uppercase ' + (worst ? 'text-rose-800' : 'text-emerald-800') + '">Main Kahan Fas Raha Hoon</div>' +
-            (worst ? '<div class="text-sm font-extrabold text-slate-900">' + worst.from + ' --&gt; ' + worst.to + ': <span class="num text-rose-700">' + Math.round(worst.conv * 100) + '%</span> <span class="text-[11px] font-bold text-slate-500 num">(target ' + Math.round(worst.tgt * 100) + '%)</span></div>' +
+            (worst ? '<div class="text-sm font-extrabold text-slate-900">' + worst.from + ' --&gt; ' + worst.to + ': <span class="num text-rose-700">' + Math.round(worst.conv * 100) + '%</span> <span class="text-[11px] font-bold text-slate-500 num">(' + (worst.tgt !== null ? 'Target ' + Math.round(worst.tgt * 100) + '%' : 'Sabse Bada Drop') + ')</span></div>' +
               '<div class="text-[10.5px] text-slate-700 num">' + worst.n + '/' + worst.prev + ' Moved Ahead</div>'
               : '<div class="text-sm font-extrabold text-slate-900">On Target &#10003;</div>') +
           '</div></div>';
@@ -1507,6 +1515,12 @@
         inp('firstCallAfterH', 'Cold Window (No Call Before)', 'hours') +
         inp('activeWindowH', 'Active Funnel Window', 'hours') +
         inp('maxAttempts', 'Max Call Attempts', 'attempts') +
+        '<div class="pt-2 border-t border-slate-200 text-[10.5px] font-extrabold text-slate-500 uppercase">Stage Targets (Conversion % From Stage Above) &middot; Khali = Not Set</div>' +
+        '<div class="grid grid-cols-2 sm:grid-cols-3 gap-2">' + STAGES.slice(1).map(function(st) {
+          var v = STAGE_TARGET[st.n];
+          return '<label class="flex items-center justify-between gap-1"><span class="font-semibold text-slate-700 text-[11px]">' + st.t.replace(' (>=30m)', '') + '</span>' +
+            '<span class="flex items-center gap-1"><input type="number" min="0" max="100" placeholder="—" value="' + (v === null ? '' : Math.round(v * 100)) + '" onchange="setStageTarget(' + st.n + ', this.value)" class="w-14 border border-slate-300 rounded-lg px-1.5 py-1 num font-bold text-right"/><span class="text-slate-500">%</span></span></label>';
+        }).join('') + '</div>' +
         '<div class="text-[10.5px] text-slate-500 pt-1 border-t border-slate-200">Rule Change --&gt; Every CSV Lead Re-Maps Live (1a Cold --&gt; 1b Ready --&gt; 2a/2b --&gt; Out) + Section 01, 02 &amp; 04 Copy Updates</div>';
 
     }
