@@ -184,7 +184,7 @@
   <div class="flex flex-wrap gap-1.5 pb-1.5 border-b border-slate-200">
     <button onclick="goSlide(1)" id="tab-1" class="tab-btn active">01 · 5-Step Cycle &amp; CSV First-Call</button>
     <button onclick="goSlide(2)" id="tab-2" class="tab-btn">02 · 4-Part Rubric &amp; Claude Console</button>
-    <button onclick="goSlide(3)" id="tab-3" class="tab-btn">03 · CRM &amp; Kanban Workspace</button>
+    <button onclick="goSlide(3)" id="tab-3" class="tab-btn">03 · CRM Queue &amp; BD Kanban</button>
     <button onclick="goSlide(4)" id="tab-4" class="tab-btn">04 · BI Performance Dashboard</button>
     <button onclick="goSlide(5)" id="tab-5" class="tab-btn">05 · Reheat Playbook</button>
     <button onclick="goSlide(6)" id="tab-6" class="tab-btn">06 · Part 2 Steep-Hill Creative (HD)</button>
@@ -420,28 +420,20 @@
         </div>
       </div>
 
-      <!-- ==================== MANAGER MAIN CRM PANE (KANBAN <-> LIST TOGGLE IN MAIN PANEL!) ==================== -->
+      <!-- ==================== MANAGER MAIN CRM PANE (CLEAN FLOOR QUEUE TABLE — KANBAN REMOVED!) ==================== -->
       <div id="crm-mgr-pane" class="space-y-3.5">
         <div class="sub-card p-3.5 flex flex-wrap items-center justify-between gap-3 border-l-4 border-l-[#370C0E]">
           <div class="flex flex-wrap items-center gap-1.5">
-            <span class="font-extrabold text-slate-900 mr-1">Filter Floor Pipeline:</span>
+            <span class="font-extrabold text-slate-900 mr-1">Filter Floor Queue:</span>
             <div id="mgr-crm-ow-pills" class="flex flex-wrap gap-1"></div>
           </div>
-          <div class="flex items-center gap-1.5">
-            <button id="mgr-crm-kb-btn" onclick="setMgrCrmLayout('kb')" class="pill-btn active">1 &middot; Kanban Board (6 Lanes)</button>
-            <button id="mgr-crm-list-btn" onclick="setMgrCrmLayout('list')" class="pill-btn">2 &middot; Lead Queue List</button>
-          </div>
+          <span class="badge-neutral">Floor Lead Queue &middot; Talk Time &amp; Stage Sitting</span>
         </div>
 
         <div id="mgr-crm-summary" class="flex flex-wrap items-center justify-between gap-2 px-1"></div>
 
-        <!-- MANAGER VIEW 1: 6-LANE KANBAN BOARD -->
-        <div id="mgr-crm-kb-wrap">
-          <div id="kanban-board" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5"></div>
-        </div>
-
-        <!-- MANAGER VIEW 2: LEAD QUEUE LIST TABLE -->
-        <div id="mgr-crm-list-wrap" class="is-hidden overflow-x-auto"></div>
+        <!-- MANAGER LEAD QUEUE LIST TABLE -->
+        <div id="mgr-crm-list-wrap" class="overflow-x-auto"></div>
       </div>
 
       <!-- ==================== STRICTLY ISOLATED BD EXECUTIVE CRM PANE ==================== -->
@@ -1341,7 +1333,6 @@
     }
 
     function renderFullKanban(sum) {
-      // Quick Owner Filter Pills for Main CRM Panel
       var owList = ["All"].concat(ACTIVE_REPS).concat(["To Be Assigned"]);
       document.getElementById('mgr-crm-ow-pills').innerHTML = owList.map(function(o) {
         var isAct = (o === "All" && !BI_FILTERS.ow) || (BI_FILTERS.ow === o);
@@ -1354,19 +1345,6 @@
         '<div class="text-slate-600 font-semibold">Active CRM Pool: <strong class="text-slate-900 num">' + sum.tot + ' Leads</strong> &middot; Connected: <strong class="num">' + sum.conn + '</strong> &middot; Quality Conv: <strong class="text-emerald-700 num">' + sum.qc + '</strong></div>' +
         '<button onclick="goSlide(4)" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-300 font-bold text-slate-800 cursor-pointer">Open BI Performance Dashboard &rarr;</button>';
 
-      var uncalledCnt = Math.max(0, sum.tot - sum.att);
-      var retrySameStageCnt = Math.max(0, sum.att - sum.conn);
-      var connNoQcCnt = Math.max(0, sum.conn - sum.qc);
-
-      var lanes = [
-        { id:"un", title:"1. Uncalled (0/3)",             dot:"#DC2626", total:uncalledCnt,       avgSit:"24.8h" },
-        { id:"rt", title:"2. Retry · Stage Unchanged",    dot:"#D97706", total:retrySameStageCnt, avgSit:"14.2h" },
-        { id:"co", title:"3. Connected (No QC)",          dot:"#475569", total:connNoQcCnt,       avgSit:"19.6h" },
-        { id:"qc", title:"4. Quality Conv Done",          dot:"#0F172A", total:sum.qc,            avgSit:"8.4h"  },
-        { id:"ad", title:"5. Attended Session",           dot:"#059669", total:sum.attended,      avgSit:"5.1h"  },
-        { id:"ms", title:"6. MSAT Registered",            dot:"#047857", total:sum.mApp,          avgSit:"3.2h"  }
-      ];
-
       var matchingSamples = KB_SAMPLES.filter(function(c) {
         if (BI_FILTERS.ow  && c.ow  !== BI_FILTERS.ow)  return false;
         if (BI_FILTERS.cat && c.cat !== BI_FILTERS.cat) return false;
@@ -1377,33 +1355,9 @@
         return true;
       });
 
-      document.getElementById('kanban-board').innerHTML = lanes.map(function(L) {
-        var cards = matchingSamples.filter(function(c){ return c.st === L.id; }).slice(0, 3);
-
-        var cardsHtml = cards.map(function(c) {
-          var pCls = c.cat === 'Very High' ? 'badge-gap' : (c.cat === 'High' ? 'badge-watch' : 'badge-neutral');
-          var shortCat = c.cat === 'Very High' ? 'VH' : (c.cat === 'Upper Medium' ? 'UM' : c.cat);
-          return '<div class="kb-card space-y-1.5">' +
-            '<div class="flex items-center justify-between gap-1"><span class="font-extrabold text-slate-900 truncate">' + c.name + '</span><span class="num ' + pCls + '">' + shortCat + '</span></div>' +
-            '<div class="flex items-center justify-between text-[10px] num"><span class="px-1.5 py-0.5 rounded bg-rose-50 text-rose-800 border border-rose-200 font-bold">&#9201; Sitting: ' + c.sit + '</span><span class="text-slate-600 font-semibold">Talk: ' + c.talk + '</span></div>' +
-            '<div class="text-[11px] text-slate-700 truncate">' + c.school + ' --&gt; <strong>' + c.city + '</strong> (' + c.grade + ')</div>' +
-            '<div class="text-[10.5px] text-slate-500 flex justify-between"><span>' + c.src + ' &middot; <code>' + c.isf.split(' ')[0] + '</code></span><span class="num">Att: ' + c.att + '/3</span></div>' +
-            '<div class="flex items-center justify-between pt-1 border-t border-slate-100 text-[10.5px]"><span class="font-bold text-[#6E1419]">' + c.ow.split(' ')[0] + '</span><span class="num text-slate-600">' + c.slot + '</span></div></div>';
-        }).join('');
-
-        if (!cardsHtml && L.total > 0) {
-          cardsHtml = '<div class="kb-card text-[11px] text-slate-600"><div class="font-bold text-slate-900">' + L.total + ' Active Leads</div><div>Avg stage sitting: <strong class="text-rose-700">' + L.avgSit + '</strong></div></div>';
-        } else if (!cardsHtml) {
-          cardsHtml = '<div class="text-[11px] text-slate-400 text-center py-6">0 leads in slice</div>';
-        }
-
-        return '<div class="kb-lane"><div class="pb-1.5 border-b border-slate-200 space-y-1"><div class="flex justify-between items-center"><span class="font-extrabold text-[11px] flex items-center gap-1.5"><span style="background:' + L.dot + ';" class="w-2 h-2 rounded-full inline-block"></span>' + L.title + '</span><span class="badge-neutral num">' + L.total + '</span></div><div class="flex justify-between text-[10px] num text-slate-500"><span>' + pct(L.total, sum.tot) + ' of pool</span><span class="text-rose-700 font-semibold">Age: ' + L.avgSit + '</span></div></div>' + cardsHtml + '</div>';
-      }).join('');
-
-      // Also populate Manager Queue List Table
       var stMap = { un:"1. Uncalled (0/3)", rt:"2. Retry (Stage Unchanged)", co:"3. Connected (No QC)", qc:"4. Quality Conv Done", ad:"5. Attended", ms:"6. MSAT Reg" };
       var listHtml = '<table class="data-tbl"><thead><tr><th>Student</th><th>School &rarr; City</th><th>Owner</th><th>Priority</th><th>Source</th><th>Pipeline Stage</th><th>Attempts</th><th>Talk Time</th><th>Stage Sitting</th><th>Slot</th></tr></thead><tbody>';
-      matchingSamples.slice(0, 18).forEach(function(c) {
+      matchingSamples.slice(0, 20).forEach(function(c) {
         listHtml += '<tr><td class="font-extrabold">' + c.name + '</td><td>' + c.school + ' &middot; <strong>' + c.city + '</strong></td><td class="font-bold text-[#6E1419]">' + c.ow.split(' ')[0] + '</td><td><span class="badge-neutral num">' + c.cat + '</span></td><td>' + c.src + '</td><td class="font-semibold">' + stMap[c.st] + '</td><td class="num">' + c.att + '/3</td><td class="num font-bold text-slate-900">' + c.talk + '</td><td class="num text-rose-700 font-bold">' + c.sit + '</td><td class="num">' + c.slot + '</td></tr>';
       });
       document.getElementById('mgr-crm-list-wrap').innerHTML = listHtml + '</tbody></table>';
