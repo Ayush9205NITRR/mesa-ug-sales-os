@@ -315,34 +315,34 @@
       <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200">
         <div>
           <div class="eyebrow">Section 02A &middot; 4-Part Call Rubric &amp; Hyperlocal Pointers</div>
-          <h2 class="text-base font-extrabold text-slate-900">4 Mandatory Checkpoints --&gt; Prerequisites --&gt; Challenging Narrative Pointers</h2>
+          <h2 class="text-base font-extrabold text-slate-900">4 Call Checkpoints &middot; Quality Conversation = 1. Context Intro + 4. Brand Proof (mandatory) &middot; 2. Probe &amp; 3. Challenge (optional)</h2>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <a href="https://mesaschool.co/ug-in-business-management-and-entrepreneurship/class-profile/" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-300 text-[#6E1419] font-extrabold hover:bg-amber-100">
             Hyperlocal Source: mesaschool.co/ug/class-profile &#8599;
           </a>
-          <span class="badge-good">Connected &ne; Quality Call</span><span class="badge-neutral">Pass % = sample (CSV has 0 connected calls)</span>
+          <span class="badge-good">Connected &ne; Quality Call &middot; AI mapper checks Intro + Brand Proof</span><span class="badge-neutral">Pass % = sample (CSV has 0 connected calls)</span>
         </div>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
         <div class="sub-card p-4 flex items-center justify-between">
-          <div class="font-extrabold text-sm text-slate-900">1. Context Intro</div>
+          <div class="font-extrabold text-sm text-slate-900">1. Context Intro <span class="badge-good">Mandatory</span></div>
           <span class="badge-good num">82% Pass</span>
         </div>
         <div class="sub-card p-3.5 space-y-1">
-          <div class="flex justify-between items-center"><span class="font-extrabold">2. Probe</span><span class="badge-watch num">46% Pass</span></div>
+          <div class="flex justify-between items-center"><span class="font-extrabold">2. Probe <span class="badge-neutral">Optional</span></span><span class="badge-watch num">46% Pass</span></div>
           <div class="text-slate-600">&bull; What do you want to achieve?</div>
           <div class="text-slate-600">&bull; What have you chosen &amp; why is it right?</div>
           <div class="text-slate-600">&bull; <strong>Is that genuinely the most optimal route?</strong></div>
         </div>
         <div class="rounded-xl bg-rose-50/50 border border-rose-200 p-3.5 space-y-1">
-          <div class="flex justify-between items-center"><span class="font-extrabold text-rose-900">3. Challenging Narrative</span><span class="badge-gap num">28% (#1 Gap)</span></div>
+          <div class="flex justify-between items-center"><span class="font-extrabold text-rose-900">3. Challenging Narrative <span class="badge-neutral">Optional</span></span><span class="badge-gap num">28% (#1 Gap)</span></div>
           <div class="text-slate-700">&bull; Challenge chosen route, never their ambition</div>
           <div class="text-slate-700">&bull; Use ROI &amp; seat math to question default choice</div>
         </div>
         <div class="rounded-xl bg-rose-50/50 border border-rose-200 p-3.5 space-y-1">
-          <div class="flex justify-between items-center"><span class="font-extrabold text-rose-900">4. Brand Proof</span><span class="badge-gap num">33% (#2 Gap)</span></div>
+          <div class="flex justify-between items-center"><span class="font-extrabold text-rose-900">4. Brand Proof <span class="badge-good">Mandatory</span></span><span class="badge-gap num">33% (#2 Gap)</span></div>
           <div class="text-slate-700">&bull; <strong>Hyperlocal Validation:</strong> Seniors from <code>/class-profile/</code></div>
           <div class="text-slate-700">&bull; <strong>Selling Point (from Intro):</strong> Founders + 4 Businesses</div>
         </div>
@@ -490,7 +490,7 @@
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-3 border-b border-slate-200">
         <div>
           <div class="eyebrow">Section 03 &middot; Sales Dashboard &middot; built lead-by-lead from the CSV</div>
-          <h2 class="text-base font-extrabold text-slate-900">Active funnel &rarr; Dormant funnel &middot; BD: whom to call today &amp; where leads rot &middot; Manager: which BD is stuck where</h2>
+          <h2 class="text-base font-extrabold text-slate-900">Active KPI Funnel &rarr; click a stage &rarr; click a sub-stage &rarr; see owner &amp; lead category</h2>
         </div>
         <div class="flex flex-wrap items-center gap-1.5">
           <button id="dash-role-exec" onclick="setDashRole('exec')" class="tab-btn active">BD Executive (My Leads Only)</button>
@@ -498,14 +498,17 @@
         </div>
       </div>
 
-      <!-- FILTERS: GRADE + SOURCE (RAW CSV VALUES) -->
+      <!-- FILTERS: GRADE + SOURCE + LEAD CATEGORY (all change every funnel count) -->
       <div class="space-y-2">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <span class="eyebrow">Grade (from lead form) &middot; click to filter</span>
+          <span class="eyebrow">Filters &middot; every count below changes with them</span>
           <span id="dash-rules-chip" class="badge-neutral num" style="white-space:normal;"></span>
         </div>
+        <div class="text-[10.5px] font-extrabold text-slate-500 uppercase">Grade</div>
         <div id="d-grade-cards" class="grid grid-cols-2 lg:grid-cols-4 gap-2"></div>
-        <span class="eyebrow block pt-1">Source (first UTM source, cleaned) &middot; click to filter</span>
+        <div class="text-[10.5px] font-extrabold text-slate-500 uppercase pt-1">Lead Category</div>
+        <div id="d-cat-cards" class="grid grid-cols-3 lg:grid-cols-6 gap-2"></div>
+        <div class="text-[10.5px] font-extrabold text-slate-500 uppercase pt-1">Source (first UTM, cleaned)</div>
         <div id="d-src-cards" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2"></div>
       </div>
 
@@ -521,52 +524,43 @@
         <div id="exec-target-strip"></div>
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
           <div class="lg:col-span-7 space-y-2">
-            <div class="flex items-center justify-between"><span class="eyebrow">1 &middot; Call Today (active pipeline only)</span><span id="exec-call-total" class="badge-neutral num"></span></div>
+            <div class="flex items-center justify-between"><span class="eyebrow">1 &middot; Call Today</span><span id="exec-call-total" class="badge-neutral num"></span></div>
             <div id="exec-call-today" class="space-y-2"></div>
           </div>
           <div class="lg:col-span-5 space-y-2">
-            <div class="flex items-center justify-between"><span class="eyebrow" style="color:#9F1239;">2 &middot; Rotting Alerts</span><span id="exec-rot-total" class="badge-gap num"></span></div>
+            <div class="flex items-center justify-between"><span class="eyebrow" style="color:#9F1239;">2 &middot; Rotting Alerts (active leads)</span><span id="exec-rot-total" class="badge-gap num"></span></div>
             <div id="exec-rot" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
           </div>
         </div>
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
-          <div class="space-y-2"><span class="eyebrow">3 &middot; My Active Funnel</span><div id="exec-active-funnel"></div></div>
-          <div class="space-y-2"><span class="eyebrow" style="color:#9F1239;">4 &middot; My Dormant Funnel (below the active one)</span><div id="exec-dormant-funnel"></div></div>
-        </div>
         <div class="space-y-2">
-          <div class="flex flex-wrap items-center justify-between gap-2"><span class="eyebrow">5 &middot; My KPIs vs My Target</span><span class="text-[10.5px] text-slate-500">&#9650; above target &middot; &#9660; below target</span></div>
-          <div id="exec-kpis" class="grid grid-cols-2 lg:grid-cols-4 gap-2"></div>
+          <span class="eyebrow">3 &middot; My Active KPI Funnel (click a stage, then a sub-stage)</span>
+          <div id="exec-funnel"></div>
         </div>
-        <div class="space-y-2"><span class="eyebrow">6 &middot; My Leads by Source</span><div id="exec-src-table" class="overflow-x-auto"></div></div>
       </div>
 
       <!-- MANAGER VIEW -->
       <div id="mgr-view" class="is-hidden space-y-4">
-        <div id="mgr-top-cards" class="grid grid-cols-2 lg:grid-cols-5 gap-2"></div>
+        <div id="mgr-top-cards" class="grid grid-cols-2 lg:grid-cols-3 gap-2"></div>
         <div class="space-y-2">
-          <span class="eyebrow">1 &middot; Active Funnel &middot; rep-wise (steps top &rarr; bottom)</span>
-          <div id="mgr-active-funnel" class="overflow-x-auto"></div>
+          <span class="eyebrow">1 &middot; Active KPI Funnel &middot; all BDs (click a stage, then a sub-stage to see owners)</span>
+          <div id="mgr-funnel"></div>
         </div>
-        <div class="space-y-2">
-          <span class="eyebrow" style="color:#9F1239;">2 &middot; Dormant Funnel &middot; rep-wise (below the active funnel)</span>
-          <div id="mgr-dormant-funnel" class="overflow-x-auto"></div>
-        </div>
-        <div class="space-y-2">
-          <span class="eyebrow">3 &middot; Source Split (all BDs)</span>
-          <div id="mgr-src-table" class="overflow-x-auto"></div>
-        </div>
-        <div class="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
-          <div class="xl:col-span-7 space-y-2">
-            <div class="flex flex-wrap items-center gap-1.5"><span class="eyebrow mr-1">4 &middot; Compare</span><select id="cmp-a" onchange="setCompare()" class="border border-slate-300 rounded-lg px-2 py-1 font-bold"></select><span class="font-bold text-slate-500">vs</span><select id="cmp-b" onchange="setCompare()" class="border border-slate-300 rounded-lg px-2 py-1 font-bold"></select><span class="font-bold text-slate-500">vs Team Avg</span></div>
-            <div id="mgr-compare" class="overflow-x-auto"></div>
-          </div>
-          <div class="xl:col-span-5 space-y-2">
-            <span class="eyebrow">5 &middot; Calling Rules (applies to every BD)</span>
+        <div class="grid grid-cols-1 xl:grid-cols-2 gap-4 items-start">
+          <div class="space-y-2">
+            <span class="eyebrow">2 &middot; Calling Rules (applies to every BD)</span>
             <div id="mgr-rules" class="sub-card p-3 space-y-2"></div>
-            <span class="eyebrow block pt-1">6 &middot; Data Sanity Check (from the CSV)</span>
+          </div>
+          <div class="space-y-2">
+            <span class="eyebrow">3 &middot; Data Sanity Check (from the CSV)</span>
             <div id="mgr-sanity" class="sub-card p-3 space-y-1.5 text-[11px] text-slate-700"></div>
           </div>
         </div>
+      </div>
+
+      <!-- QUALITY CONVERSATION DEFINITION (both views) -->
+      <div class="space-y-2">
+        <span class="eyebrow">How a call becomes a Quality Conversation (Stage 4)</span>
+        <div id="qc-def" class="sub-card p-3"></div>
       </div>
     </div>
   </section>
@@ -600,7 +594,7 @@
             <span class="badge-neutral">New BD</span>
           </div>
           <div class="text-slate-700">&bull; Assign to <strong>NEW BD</strong> (fresh caller voice)</div>
-          <div class="text-slate-700">&bull; Run full 4-part Quality Call using <code>/class-profile/</code> senior proof</div>
+          <div class="text-slate-700">&bull; Run a Quality Call (Context Intro + Brand Proof, add Probe/Challenge when it fits) using <code>/class-profile/</code> senior proof</div>
         </div>
 
         <div class="sub-card p-4 border-l-4 border-l-emerald-700 space-y-1.5">
@@ -1085,114 +1079,123 @@
 
     // =========================================================================
     // SECTION 03: SALES DASHBOARD — every number is counted from LEADS (the CSV, lead by lead)
-    // Snapshot time = latest timestamp in the CSV. "Hours since assigned" uses Created At
+    // Only the ACTIVE pipeline is shown: assigned, not Not-Interested, < max attempts, < active window.
+    // Snapshot time = latest timestamp in the CSV; hours are counted from Created At
     // (the CSV has no separate assignment timestamp).
     // =========================================================================
     var DASH_ROLE = "exec"; // 'exec' | 'mgr'
-    var SRC_FILTER = "all";
-    var CMP_A = "Nandana Sarath", CMP_B = "Ishwarya";
+    var SRC_FILTER = "all", CAT_FILTER = "all";
+    var OPEN_STAGE = null, OPEN_SUB = null;
 
-    // Targets a BD is measured against (never against other BDs). Editable assumptions.
-    var KPI_TARGETS = { tap: 0.90, rule: 0.90, conn: 0.40 };
+    // Stage-to-stage conversion targets (editable assumptions)
+    var STAGE_TARGET = { 2: 0.90, 3: 0.40, 4: 0.50, 5: 0.60, 6: 0.70, 7: 0.70 };
 
-    function gradeShort(g) {
-      return g === "I am in 12th" ? "In 12th" : (g === "Finished 12th in 2027" ? "12th done 2027" : (g === "Finished 12th in 2026" ? "12th done 2026" : g));
+    var STAGES = [
+      { n:1, t:"Assigned (active)",     src:"Timer since assignment" },
+      { n:2, t:"Tapped",                src:"Dialer call log" },
+      { n:3, t:"Connected",             src:"Dialer + AI call mapper" },
+      { n:4, t:"Quality Conversation",  src:"AI call mapper (Intro + Brand Proof)" },
+      { n:5, t:"Registered",            src:"Form + GCal RSVP webhook" },
+      { n:6, t:"Joined",                src:"Zoom join webhook" },
+      { n:7, t:"Attended (≥30m)",       src:"Zoom duration webhook" }
+    ];
+
+    // Sub-stages per stage (labels follow CALL_RULES)
+    function subDefs() {
+      var R = CALL_RULES, d = [
+        { k:"1a", s:1, t:"Cold — <" + R.firstCallAfterH + "h since assignment, can't tap yet" },
+        { k:"1b", s:1, t:"Ready — " + R.firstCallAfterH + "h passed, not tapped yet" }
+      ];
+      for (var i = 1; i < R.maxAttempts; i++) {
+        d.push({ k:"2" + String.fromCharCode(96 + i), s:2, t: i + " of " + R.maxAttempts + " attempts used" + (i === R.maxAttempts - 1 ? " — last try left" : ""), att:i });
+      }
+      return d.concat([
+        { k:"3a", s:3, t:"Callback time fixed" },
+        { k:"3b", s:3, t:"Short / incomplete talk (QC not met)" },
+        { k:"3c", s:3, t:"Parent decision pending" },
+        { k:"4a", s:4, t:"Slot locked on the call" },
+        { k:"4b", s:4, t:"Thinking / follow-up" },
+        { k:"5a", s:5, t:"Invite sent, not added" },
+        { k:"5b", s:5, t:"Calendar added ✓" },
+        { k:"5c", s:5, t:"Self-registered on portal, no call yet" },
+        { k:"5d", s:5, t:"Session passed, did not join (no-show)" },
+        { k:"6a", s:6, t:"Joined, left <15m" },
+        { k:"6b", s:6, t:"Joined, stayed 15–30m" },
+        { k:"7a", s:7, t:"Attended ≥30m — MSAT unlocked" }
+      ]);
     }
+
     function fmtN(n) { return Number(n).toLocaleString('en-IN'); }
     function ratio(a, b) { return b ? a / b : 0; }
     function pc(a, b) { return b ? Math.round(a / b * 100) + '%' : '—'; }
 
     function rulesText() {
       var R = CALL_RULES;
-      return "Rule: no call <" + R.firstCallAfterH + "h · active " + R.firstCallAfterH + "–" + R.activeWindowH + "h · max " + R.maxAttempts + " attempts · dormant at " + R.activeWindowH + "h or " + R.maxAttempts + "/" + R.maxAttempts + " · snapshot " + CSV_FLAGS.snapshot;
+      return "Rule: cold <" + R.firstCallAfterH + "h · active " + R.firstCallAfterH + "–" + R.activeWindowH + "h · max " + R.maxAttempts + " attempts · leaves the active funnel at " + R.activeWindowH + "h or " + R.maxAttempts + "/" + R.maxAttempts + " · snapshot " + CSV_FLAGS.snapshot;
     }
 
-    // One CSV lead -> its bucket under the current CALL_RULES
+    // One CSV lead -> bucket under current CALL_RULES, plus its sub-stage and reached-stage flags
     function leadClass(L) {
       var R = CALL_RULES;
-      var o = { ow: OWNERS[L[0]], h: L[1], d: L[2], rna: L[3] === 1, ni: L[4] === 2, grade: GRADES[L[5]], src: SOURCES[L[6]], hasCall: L[8] === 1,
-                unassigned: false, cooling: false, active: false, dormant: false, exit: false, why: null };
+      var o = { ow: OWNERS[L[0]], h: L[1], d: L[2], rna: L[3] === 1, ni: L[4] === 2, grade: GRADES[L[5]], src: SOURCES[L[6]], cat: CATS[L[7]], hasCall: L[8] === 1,
+                unassigned: false, active: false, out: false, pos: null };
       if (o.ow === "To Be Assigned") { o.unassigned = true; return o; }
-      if (o.ni) { o.exit = true; return o; }
-      if (o.d >= R.maxAttempts) { o.dormant = true; o.why = "cap"; }
-      else if (o.h >= R.activeWindowH) { o.dormant = true; o.why = "time"; }
-      else if (o.h < R.firstCallAfterH) o.cooling = true;
-      else o.active = true;
+      if (o.ni || o.d >= R.maxAttempts || o.h >= R.activeWindowH) { o.out = true; return o; }
+      o.active = true;
+      // CSV truth: every lead is "Not Connected · DNP"; RNA = registered for the session, did not attend
+      o.reached = { 1: true, 2: o.d > 0, 3: false, 4: false, 5: o.rna, 6: false, 7: false };
+      if (o.h < R.firstCallAfterH) o.pos = "1a";
+      else if (o.rna) o.pos = "5d";
+      else if (o.d === 0) o.pos = "1b";
+      else o.pos = "2" + String.fromCharCode(96 + o.d);
       return o;
     }
 
     function gradeOk(g) { return GRAD_FILTER === "all" || g === GRAD_FILTER; }
-    function srcOk(s) { return SRC_FILTER === "all" || s === SRC_FILTER; }
 
-    // ignore: 'grade' | 'src' (for filter-card counts)
+    // ignore: 'grade' | 'src' | 'cat' (so filter cards show counts across their own dimension)
     function leadsFor(owner, ignore) {
       var out = [];
       LEADS.forEach(function(L) {
         if (owner && OWNERS[L[0]] !== owner) return;
         if (ignore !== 'grade' && !gradeOk(GRADES[L[5]])) return;
-        if (ignore !== 'src' && !srcOk(SOURCES[L[6]])) return;
+        if (ignore !== 'src' && SRC_FILTER !== 'all' && SOURCES[L[6]] !== SRC_FILTER) return;
+        if (ignore !== 'cat' && CAT_FILTER !== 'all' && CATS[L[7]] !== CAT_FILTER) return;
         out.push(leadClass(L));
       });
       return out;
     }
-
+    function activeFor(owner, ignore) { return leadsFor(owner, ignore).filter(function(x){ return x.active; }); }
     function count(list, fn) { var n = 0; list.forEach(function(x){ if (fn(x)) n++; }); return n; }
 
-    // All funnel numbers for one set of leads
-    function stats(list) {
-      var R = CALL_RULES;
-      var s = { tot: list.length, unassigned: 0, cooling: 0, active: 0, dormant: 0, exit: 0, dials: 0, assignedPast: 0, tappedPast: 0 };
-      s.actBy = {}; s.dormBy = {};
-      list.forEach(function(x) {
-        if (x.unassigned) { s.unassigned++; return; }
-        s.dials += x.d;
-        if (x.exit) { s.exit++; return; }
-        if (!x.cooling) { s.assignedPast++; if (x.d > 0) s.tappedPast++; }
-        if (x.cooling) s.cooling++;
-        if (x.active) { s.active++; s.actBy[x.d] = (s.actBy[x.d] || 0) + 1; }
-        if (x.dormant) { s.dormant++; }
-      });
-      var A = list.filter(function(x){ return x.active; }), D = list.filter(function(x){ return x.dormant; });
-      s.aTapped = count(A, function(x){ return x.d > 0; });
-      s.aRna = count(A, function(x){ return x.rna; });
-      s.aSoon = count(A, function(x){ return x.h > R.activeWindowH - 24; });
-      s.aUntapped24 = count(A, function(x){ return x.d === 0 && x.h > 24; });
-      s.dTime = count(D, function(x){ return x.why === "time"; });
-      s.dEarly = count(D, function(x){ return x.why === "time" && x.d > 0; });
-      s.dNever = count(D, function(x){ return x.d === 0; });
-      s.dFull = count(D, function(x){ return x.d === R.maxAttempts; });
-      s.dOver = count(D, function(x){ return x.d > R.maxAttempts; });
-      s.dRna = count(D, function(x){ return x.rna; });
-      s.dReheat = count(D, function(x){ return x.rna && x.grade !== "Finished 12th in 2026"; });
-      s.ruleOk = count(D, function(x){ return x.d >= R.maxAttempts; });
-      s.connected = 0; // CSV: every lead is 'Not Connected · DNP'
-      s.niNoConn = s.exit;
-      return s;
-    }
-
-    // ---------- filter cards ----------
+    // ---------- filter cards (counts = ACTIVE leads in that slice) ----------
     function renderFilterCards(elId, owner, kind) {
       var el = document.getElementById(elId);
       if (!el) return;
-      var list = leadsFor(owner, kind === 'grade' ? 'grade' : 'src');
-      var keys = kind === 'grade' ? GRADES : SOURCES, cur = kind === 'grade' ? GRAD_FILTER : SRC_FILTER;
-      var cnt = {}; list.forEach(function(x){ var k = kind === 'grade' ? x.grade : x.src; cnt[k] = (cnt[k] || 0) + 1; });
-      var cards = [["all", kind === 'grade' ? "All grades" : "All sources", list.length]].concat(keys.map(function(k){ return [k, k, cnt[k] || 0]; }));
-      var fn = kind === 'grade' ? 'setGradFilter' : 'setSrcFilter';
+      var list = activeFor(owner, kind);
+      var keys = kind === 'grade' ? GRADES : (kind === 'cat' ? CATS : SOURCES);
+      var cur = kind === 'grade' ? GRAD_FILTER : (kind === 'cat' ? CAT_FILTER : SRC_FILTER);
+      var fn = kind === 'grade' ? 'setGradFilter' : (kind === 'cat' ? 'setCatFilter' : 'setSrcFilter');
+      var cnt = {}; list.forEach(function(x){ var k = kind === 'grade' ? x.grade : (kind === 'cat' ? x.cat : x.src); cnt[k] = (cnt[k] || 0) + 1; });
+      var cards = [["all", "All", list.length]].concat(keys.map(function(k){ return [k, k, cnt[k] || 0]; }));
       el.innerHTML = cards.map(function(c) {
         var act = cur === c[0];
-        return '<button onclick="' + fn + '(\'' + c[0].replace(/'/g, "\\'") + '\')" class="text-left rounded-xl p-2.5 border cursor-pointer ' +
+        return '<button onclick="' + fn + '(\'' + c[0].replace(/'/g, "\\'") + '\')" class="text-left rounded-xl p-2 border cursor-pointer ' +
           (act ? 'bg-[#370C0E] border-[#370C0E] text-[#FBF4D7]' : 'bg-white border-slate-200 hover:border-[#6E1419] text-slate-900') + '">' +
-          '<div class="font-extrabold text-[12px] leading-tight">' + c[1] + '</div>' +
-          '<div class="num text-sm font-extrabold mt-0.5">' + fmtN(c[2]) + ' <span class="text-[10.5px] font-semibold opacity-75">(' + pct1(c[2], list.length) + ')</span></div>' +
+          '<div class="font-extrabold text-[11.5px] leading-tight">' + c[1] + '</div>' +
+          '<div class="num text-[13px] font-extrabold">' + fmtN(c[2]) + ' <span class="text-[10px] font-semibold opacity-75">active</span></div>' +
         '</button>';
       }).join('');
     }
 
     function setSrcFilter(s) { SRC_FILTER = s; refreshDashboard(); }
+    function setCatFilter(s) { CAT_FILTER = s; refreshDashboard(); }
+    function openStage(n) { OPEN_STAGE = (OPEN_STAGE === n) ? null : n; OPEN_SUB = null; refreshDashboard(); }
+    function openSub(k) { OPEN_SUB = (OPEN_SUB === k) ? null : k; refreshDashboard(); }
 
     function setDashRole(r) {
       DASH_ROLE = r;
+      OPEN_STAGE = null; OPEN_SUB = null;
       document.getElementById('dash-role-mgr').classList.toggle('active', r === 'mgr');
       document.getElementById('dash-role-exec').classList.toggle('active', r === 'exec');
       document.getElementById('exec-view').classList.toggle('is-hidden', r !== 'exec');
@@ -1200,152 +1203,106 @@
       refreshDashboard();
     }
 
-    function setCompare() {
-      CMP_A = document.getElementById('cmp-a').value;
-      CMP_B = document.getElementById('cmp-b').value;
-      refreshDashboard();
-    }
-
     function setCallRule(k, v) {
       var n = parseInt(v, 10);
       if (!(n > 0)) return;
       CALL_RULES[k] = n;
+      OPEN_SUB = null;
       applyRuleCopy();
       renderBdConsole();
       refreshDashboard();
     }
 
-    // ---------- funnel step definitions (shared by BD + manager) ----------
-    function activeSteps(s) {
-      var R = CALL_RULES, ladder = [];
-      for (var i = 0; i < R.maxAttempts; i++) ladder.push(i + '/' + R.maxAttempts + ' tried: ' + (s.actBy[i] || 0));
-      return [
-        { t: "1a · Cooling <" + R.firstCallAfterH + "h (can't tap yet)", n: s.cooling, base: null, muted: true },
-        { t: "1b · Active pipeline " + R.firstCallAfterH + "–" + R.activeWindowH + "h", n: s.active, base: null, chips: ladder },
-        { t: "Tapped (≥1 attempt)", n: s.aTapped, base: s.active },
-        { t: "Connected", n: s.connected, base: s.aTapped, note: "CSV: 0 connects (all DNP)" },
-        { t: "Quality Conversation", n: 0, base: s.connected },
-        { t: "Self-registered for session (RNA)", n: s.aRna, base: s.active, side: true, note: "registered on portal without a call" },
-        { t: "Attended session", n: 0, base: s.aRna, note: "RNA = registered, not attended" }
-      ];
-    }
-    function dormantSteps(s) {
-      var R = CALL_RULES;
-      return [
-        { t: "1c · Dormant (never connected)", n: s.dormant, base: null },
-        { t: "↳ Hit " + R.activeWindowH + "h before " + R.maxAttempts + " attempts", n: s.dTime, base: s.dormant, bad: true },
-        { t: "&nbsp;&nbsp;↳ of which never tapped (0 attempts)", n: s.dNever, base: s.dTime, bad: true },
-        { t: "↳ Used all " + R.maxAttempts + " attempts", n: s.dFull, base: s.dormant },
-        { t: "↳ Dialed beyond cap (>" + R.maxAttempts + ")", n: s.dOver, base: s.dormant, bad: true },
-        { t: "↳ Self-registered but missed session (RNA)", n: s.dRna, base: s.dormant },
-        { t: "&nbsp;&nbsp;↳ Worth a WA reheat (RNA, not 2026 pass-out)", n: s.dReheat, base: s.dRna, good: true }
-      ];
-    }
-
-    // Vertical funnel with bars (BD view)
-    function renderVFunnel(elId, steps) {
-      var max = 1; steps.forEach(function(st){ max = Math.max(max, st.n); });
-      document.getElementById(elId).innerHTML = '<div class="sub-card p-3 space-y-1.5">' + steps.map(function(st) {
-        var w = st.n ? Math.max(2, Math.round(st.n / max * 100)) : 0;
-        var col = st.bad ? '#9F1239' : (st.good ? '#047857' : (st.muted ? '#94A3B8' : '#370C0E'));
-        return '<div class="space-y-0.5">' +
-          '<div class="flex items-center justify-between gap-2"><span class="font-semibold text-slate-800">' + st.t + '</span>' +
-          '<span class="num font-extrabold">' + fmtN(st.n) + (st.base !== null && st.base !== undefined ? ' <span class="font-normal text-slate-500">(' + pc(st.n, st.base) + ')</span>' : '') + '</span></div>' +
-          '<div class="h-2 rounded-full bg-slate-100 overflow-hidden"><div class="h-2" style="width:' + w + '%;background:' + col + ';"></div></div>' +
-          (st.chips ? '<div class="flex flex-wrap gap-1 pt-0.5">' + st.chips.map(function(c){ return '<span class="badge-watch num">' + c + '</span>'; }).join('') + '</div>' : '') +
-          (st.note ? '<div class="text-[10px] text-slate-500">' + st.note + '</div>' : '') +
-        '</div>';
-      }).join('') + '</div>';
-    }
-
-    // Rep-wise vertical funnel table (manager): rows = steps, columns = BDs + total
-    function renderRepFunnel(elId, stepFn) {
-      var cols = ACTIVE_REPS.map(function(rep){ return { name: rep, s: stats(leadsFor(rep)) }; });
-      var tot = stats(leadsFor(null).filter(function(x){ return !x.unassigned; }));
-      var tSteps = stepFn(tot), cSteps = cols.map(function(c){ return stepFn(c.s); });
-      var h = '<table class="data-tbl"><thead><tr><th>Step</th><th>All BDs</th>' + cols.map(function(c){ return '<th>' + c.name.split(' ')[0] + '</th>'; }).join('') + '</tr></thead><tbody>';
-      tSteps.forEach(function(st, i) {
-        h += '<tr><td class="font-semibold whitespace-nowrap">' + st.t + '</td>' +
-          '<td class="num font-extrabold">' + fmtN(st.n) + (st.base !== null && st.base !== undefined ? ' <span class="font-normal text-slate-500">(' + pc(st.n, st.base) + ')</span>' : '') + '</td>' +
-          cSteps.map(function(cs) {
-            var x = cs[i], r = (x.base !== null && x.base !== undefined) ? ratio(x.n, x.base) : null, tr = (st.base !== null && st.base !== undefined) ? ratio(st.n, st.base) : null;
-            var cls = '';
-            if (r !== null && x.base && tr !== null) {
-              var better = st.bad ? r < tr * 0.9 : r > tr * 1.1, worse = st.bad ? r > tr * 1.1 : r < tr * 0.9;
-              cls = better ? ' text-emerald-700 font-bold' : (worse ? ' text-rose-700 font-bold' : '');
-            }
-            return '<td class="num' + cls + '">' + fmtN(x.n) + (r !== null ? ' <span class="text-[10px] font-normal text-slate-500">(' + pc(x.n, x.base) + ')</span>' : '') + '</td>';
-          }).join('') + '</tr>';
+    // ---------- the KPI funnel with drill-down ----------
+    function funnelData(list) {
+      var reached = {}, now = {}, sub = {};
+      STAGES.forEach(function(st){ reached[st.n] = 0; now[st.n] = 0; });
+      list.forEach(function(x) {
+        for (var n = 1; n <= 7; n++) if (x.reached[n]) reached[n]++;
+        var s = parseInt(x.pos.charAt(0), 10);
+        now[s]++; sub[x.pos] = (sub[x.pos] || 0) + 1;
       });
-      document.getElementById(elId).innerHTML = h + '</tbody></table>';
+      return { reached: reached, now: now, sub: sub };
     }
 
-    function srcTable(elId, list) {
-      var by = {};
-      SOURCES.forEach(function(k){ by[k] = []; });
-      list.forEach(function(x){ by[x.src].push(x); });
-      var all = list;
-      var row = function(name, L, bold) {
-        var s = stats(L);
-        return '<tr' + (bold ? ' style="background:#F8FAFC;"' : '') + '><td class="font-extrabold">' + name + '</td>' +
-          '<td class="num font-bold">' + fmtN(s.tot) + '</td><td class="num">' + fmtN(s.unassigned) + '</td><td class="num">' + fmtN(s.active) + '</td><td class="num">' + fmtN(s.dormant) + ' <span class="text-slate-500">(' + pc(s.dormant, s.tot) + ')</span></td>' +
-          '<td class="num">' + pc(s.tappedPast, s.assignedPast) + '</td><td class="num">' + fmtN(s.dNever) + '</td>' +
-          '<td class="num">' + pc(count(L, function(x){ return x.rna; }), s.tot) + '</td><td class="num">' + pc(count(L, function(x){ return x.grade === "Finished 12th in 2026"; }), s.tot) + '</td>' +
-          '<td class="num">' + fmtN(s.exit) + '</td></tr>';
-      };
-      document.getElementById(elId).innerHTML = '<table class="data-tbl"><thead><tr><th>Source</th><th>Leads</th><th>To assign</th><th>Active</th><th>Dormant</th><th>Tapped %</th><th>Dormant, never tapped</th><th>Self-registered %</th><th>Finished 12th in 2026 %</th><th>Marked NI</th></tr></thead><tbody>' +
-        SOURCES.filter(function(k){ return by[k].length; }).map(function(k){ return row(k, by[k]); }).join('') + row('All sources', all, true) + '</tbody></table>';
+    function breakdown(list, key, keys) {
+      var c = {}; list.forEach(function(x){ c[x[key]] = (c[x[key]] || 0) + 1; });
+      var tot = list.length || 1;
+      return (keys || Object.keys(c)).filter(function(k){ return c[k]; }).map(function(k) {
+        var w = Math.max(3, Math.round(c[k] / tot * 100));
+        return '<div class="grid grid-cols-12 items-center gap-2"><span class="col-span-4 truncate font-semibold">' + k + '</span>' +
+          '<div class="col-span-6 h-2 rounded-full bg-slate-100 overflow-hidden"><div class="h-2 bg-[#370C0E]" style="width:' + w + '%"></div></div>' +
+          '<span class="col-span-2 num text-right font-bold">' + c[k] + ' <span class="font-normal text-slate-500">(' + pc(c[k], list.length) + ')</span></span></div>';
+      }).join('') || '<div class="text-slate-400">0 leads</div>';
     }
 
-    function kpis(s) {
-      return [
-        { k:"tap",  t:"Tapped %",            v:ratio(s.tappedPast, s.assignedPast), note:fmtN(s.tappedPast) + " of " + fmtN(s.assignedPast) + " past cooling", from:"Assigned", to:"Tapped" },
-        { k:"rule", t:"3-attempt rule kept", v:ratio(s.ruleOk, s.dormant),         note:fmtN(s.ruleOk) + " of " + fmtN(s.dormant) + " dormant got all attempts", from:"Tapped", to:"All attempts used" },
-        { k:"conn", t:"Connect %",           v:ratio(s.connected, s.dials),        note:"0 of " + fmtN(s.dials) + " dials connected", from:"Dialed", to:"Connected" },
-        { k:"reg",  t:"Self-registered %",   v:ratio(s.aRna + s.dRna, s.active + s.dormant), note:"registered on portal without a call", info:true }
-      ];
+    function renderFunnel(elId, list, isMgr) {
+      var F = funnelData(list), defs = subDefs(), max = Math.max(1, F.reached[1]);
+      var html = '<div class="sub-card p-3 space-y-1">';
+      STAGES.forEach(function(st, i) {
+        var n = F.reached[st.n], prev = i ? F.reached[STAGES[i - 1].n] : null, tgt = STAGE_TARGET[st.n];
+        var conv = (prev !== null && prev) ? n / prev : null, bad = conv !== null && tgt && conv < tgt;
+        var open = OPEN_STAGE === st.n, w = n ? Math.max(1.5, n / max * 100) : 0;
+        var skipNote = (st.n === 5 && n > F.reached[4]) ? '<span class="badge-watch num">' + (n - F.reached[4]) + ' self-registered without a call</span>' : '';
+        html += '<button onclick="openStage(' + st.n + ')" class="w-full text-left rounded-lg px-2 py-1.5 cursor-pointer ' + (open ? 'bg-[#FFF8F6] ring-1 ring-[#370C0E]' : 'hover:bg-slate-50') + '">' +
+          '<div class="grid grid-cols-12 items-center gap-2">' +
+            '<div class="col-span-12 sm:col-span-4"><div class="font-extrabold text-slate-900 text-[12px]">' + (open ? '&#9662; ' : '&#9656; ') + st.n + ' &middot; ' + st.t + '</div><div class="text-[10px] text-slate-500">Auto: ' + st.src + '</div></div>' +
+            '<div class="col-span-7 sm:col-span-5"><div class="h-3 rounded bg-slate-100 overflow-hidden"><div class="h-3 rounded" style="width:' + w + '%;background:' + (bad ? '#9F1239' : '#370C0E') + ';"></div></div>' + skipNote + '</div>' +
+            '<div class="col-span-5 sm:col-span-3 text-right"><span class="num text-sm font-extrabold">' + fmtN(n) + '</span>' +
+              (conv !== null ? ' <span class="num text-[10.5px] font-bold ' + (bad ? 'text-rose-700' : 'text-emerald-700') + '">' + pc(n, prev) + '</span><span class="num text-[10px] text-slate-500"> / ' + Math.round(tgt * 100) + '%</span>' : (i ? ' <span class="num text-[10px] text-slate-500">— (0 above)</span>' : ' <span class="text-[10px] text-slate-500">pool</span>')) +
+              '<div class="num text-[10px] text-slate-500">sitting here now: ' + F.now[st.n] + '</div></div>' +
+          '</div></button>';
+        if (open) {
+          var subs = defs.filter(function(d){ return d.s === st.n; });
+          html += '<div class="ml-4 pl-3 border-l-2 border-[#370C0E] space-y-1 py-1">' + subs.map(function(d) {
+            var c = F.sub[d.k] || 0, so = OPEN_SUB === d.k;
+            var row = '<button onclick="openSub(\'' + d.k + '\')" class="w-full text-left rounded px-2 py-1 cursor-pointer flex items-center justify-between gap-2 ' + (so ? 'bg-[#370C0E] text-[#FBF4D7]' : (c ? 'bg-white border border-slate-200 hover:border-[#6E1419]' : 'bg-slate-50 text-slate-400')) + '">' +
+              '<span class="font-semibold">' + (so ? '&#9662; ' : '&#9656; ') + d.k + ' &middot; ' + d.t + '</span><span class="num font-extrabold">' + c + '</span></button>';
+            if (so) {
+              var L = list.filter(function(x){ return x.pos === d.k; });
+              row += '<div class="grid grid-cols-1 ' + (isMgr ? 'md:grid-cols-2' : '') + ' gap-2 p-2 rounded-lg bg-slate-50 border border-slate-200">' +
+                (isMgr ? '<div class="space-y-1"><div class="text-[10px] font-extrabold uppercase text-[#6E1419]">Owner (BD)</div>' + breakdown(L, 'ow', ACTIVE_REPS) + '</div>' : '') +
+                '<div class="space-y-1"><div class="text-[10px] font-extrabold uppercase text-[#6E1419]">Lead Category</div>' + breakdown(L, 'cat', CATS) + '</div>' +
+                (!isMgr && c ? '<button onclick="this.textContent=\'Queued ' + c + ' ✓\'" class="justify-self-start px-2.5 py-1 rounded-lg bg-[#370C0E] text-[#FBF4D7] text-[10.5px] font-bold cursor-pointer">&#9889; Call these ' + c + '</button>' : '') +
+              '</div>';
+            }
+            return row;
+          }).join('') + '</div>';
+        }
+      });
+      html += '<div class="text-[10px] text-slate-500 pt-1 border-t border-slate-200">Bar = leads that reached the stage · % = conversion from the stage above / target · "sitting here now" = current sub-stage count. CSV: every lead is Not Connected · DNP, so stages 3, 4, 6, 7 are a real 0.</div></div>';
+      document.getElementById(elId).innerHTML = html;
     }
-    var KPI_FIX = {
-      tap:  "Tap every lead right after the 2h cooling — oldest first",
-      rule: "Don't stop at 1–2 attempts: finish all attempts inside the active window",
-      conn: "Try evening slots + send T2 WA before attempt 2"
-    };
 
     // ---------------- BD EXECUTIVE (my own numbers only) ----------------
     function renderExecView() {
-      var R = CALL_RULES;
-      var mine = leadsFor(EXEC_REP), s = stats(mine);
-      var A = mine.filter(function(x){ return x.active; });
+      var R = CALL_RULES, A = activeFor(EXEC_REP), F = funnelData(A);
 
-      // Call Today: attempt ladder
-      var groups = [];
-      for (var i = 0; i < R.maxAttempts; i++) {
-        var g = A.filter(function(x){ return x.d === i; });
-        if (!g.length) continue;
-        var soon = count(g, function(x){ return x.h > R.activeWindowH - 24; }), rna = count(g, function(x){ return x.rna; });
-        groups.push('<div class="rounded-xl border border-slate-200 bg-white p-2.5 flex flex-wrap items-center justify-between gap-2">' +
-          '<div class="min-w-0"><div class="font-extrabold text-slate-900 text-[12px]">' + (i === 0 ? "First call" : "Attempt " + (i + 1) + "/" + R.maxAttempts + (i === R.maxAttempts - 1 ? " · last try" : "")) +
-          (soon ? ' <span class="badge-gap num">' + soon + ' go dormant in &lt;24h</span>' : '') + (rna ? ' <span class="badge-neutral num">' + rna + ' self-registered</span>' : '') + '</div>' +
-          '<div class="text-[10.5px] text-slate-500">' + (i === 0 ? "Active pipeline, not tapped yet" : i + "/" + R.maxAttempts + " tried, no connect yet") + '</div></div>' +
-          '<div class="flex items-center gap-2"><span class="num text-base font-extrabold">' + g.length + '</span>' +
-          '<button onclick="this.textContent=\'Queued ' + g.length + ' ✓\'" class="px-2.5 py-1 rounded-lg bg-[#370C0E] text-[#FBF4D7] text-[10.5px] font-bold cursor-pointer whitespace-nowrap">&#9889; Call batch + ' + (i === 0 ? 'T1' : 'T2') + ' WA</button></div></div>');
-      }
-      if (s.dReheat) groups.push('<div class="rounded-xl border border-emerald-200 bg-emerald-50/50 p-2.5 flex flex-wrap items-center justify-between gap-2">' +
-          '<div><div class="font-extrabold text-emerald-950 text-[12px]">WA reheat (no calls) · dormant, self-registered, not a 2026 pass-out</div><div class="text-[10.5px] text-slate-600">1 WA; lead comes back to calling only if they reply</div></div>' +
-          '<div class="flex items-center gap-2"><span class="num text-base font-extrabold">' + s.dReheat + '</span><button onclick="this.textContent=\'Sent ✓\'" class="px-2.5 py-1 rounded-lg bg-emerald-800 text-white text-[10.5px] font-bold cursor-pointer">Send WA</button></div></div>');
-      document.getElementById('exec-call-today').innerHTML = groups.join('') || '<div class="text-slate-400 p-2">No active leads in this slice</div>';
-      document.getElementById('exec-call-total').textContent = A.length + ' leads to call';
+      // Call Today = sub-stages that need a dial
+      var groups = [{ k:"1b", t:"First call (1b Ready)", b:"T1" }];
+      for (var i = 1; i < R.maxAttempts; i++) groups.push({ k:"2" + String.fromCharCode(96 + i), t:"Attempt " + (i + 1) + "/" + R.maxAttempts + (i === R.maxAttempts - 1 ? " · last try" : "") + " (" + "2" + String.fromCharCode(96 + i) + ")", b:"T2" });
+      groups = groups.concat([{ k:"3a", t:"Callback at fixed time (3a)", b:"" }, { k:"3c", t:"Parent pending (3c)", b:"" }, { k:"4b", t:"Thinking — lock the slot (4b)", b:"T4" },
+                              { k:"5c", t:"Self-registered — call before session (5c)", b:"T5" }, { k:"5d", t:"No-show — rebook (5d)", b:"T5" }]);
+      var callTot = 0;
+      document.getElementById('exec-call-today').innerHTML = groups.map(function(g) {
+        var L = A.filter(function(x){ return x.pos === g.k; }); if (!L.length) return '';
+        callTot += L.length;
+        var soon = count(L, function(x){ return x.h > R.activeWindowH - 24; });
+        return '<div class="rounded-xl border border-slate-200 bg-white p-2.5 flex flex-wrap items-center justify-between gap-2">' +
+          '<div class="min-w-0"><div class="font-extrabold text-slate-900 text-[12px]">' + g.t + (soon ? ' <span class="badge-gap num">' + soon + ' leave active funnel in &lt;24h</span>' : '') + '</div>' +
+          '<div class="text-[10.5px] text-slate-500">' + breakdownInline(L) + '</div></div>' +
+          '<div class="flex items-center gap-2"><span class="num text-base font-extrabold">' + L.length + '</span>' +
+          '<button onclick="this.textContent=\'Queued ' + L.length + ' ✓\'" class="px-2.5 py-1 rounded-lg bg-[#370C0E] text-[#FBF4D7] text-[10.5px] font-bold cursor-pointer whitespace-nowrap">&#9889; Call batch' + (g.b ? ' + ' + g.b + ' WA' : '') + '</button></div></div>';
+      }).join('') || '<div class="text-slate-400 p-2">No active leads in this slice</div>';
+      document.getElementById('exec-call-total').textContent = callTot + ' leads to call';
 
-      // Rotting alerts
       var rots = [
-        ["Stage 1b · Active, not tapped >24h", s.aUntapped24, "Call first today"],
-        ["Stage 1b · Go dormant in <24h", s.aSoon, "Finish remaining attempts today"],
-        ["Stage 1c · Dormant before " + R.maxAttempts + " attempts", s.dTime, "Rule missed — next time finish all attempts in " + R.activeWindowH + "h"],
-        ["Stage 1c · Dormant, never tapped", s.dNever, "Lead was never called at all"],
-        ["Stage 1c · Dialed beyond " + R.maxAttempts + " attempts", s.dOver, "Stop calling — spam risk"],
-        ["Exit · Marked Not Interested with 0 connects", s.niNoConn, "NI needs a real conversation — reopen"]
+        ["1b · Ready but not tapped >24h", count(A, function(x){ return x.pos === "1b" && x.h > 24; }), "Call first today"],
+        ["Leaves active funnel in <24h", count(A, function(x){ return x.h > R.activeWindowH - 24; }), "Finish remaining attempts today"],
+        ["2 · Last try pending", F.sub["2" + String.fromCharCode(96 + R.maxAttempts - 1)] || 0, "Use the last attempt in the evening slot"],
+        ["5d · No-show, not rebooked", F.sub["5d"] || 0, "Rebook the next session within 48h"]
       ];
-      var rotTot = s.aUntapped24 + s.dTime + s.dOver + s.niNoConn;
+      var rotTot = rots[0][1] + rots[1][1] + rots[3][1];
       document.getElementById('exec-rot').innerHTML = rots.map(function(m) {
         var n = m[1];
         return '<div class="rounded-xl p-2.5 border ' + (n ? 'border-rose-200 bg-rose-50/60' : 'border-slate-100 bg-slate-50 opacity-60') + ' space-y-0.5">' +
@@ -1354,114 +1311,72 @@
       }).join('');
       document.getElementById('exec-rot-total').textContent = rotTot + ' leads rotting';
 
-      // Target + where I'm stuck
-      var kp = kpis(s), worst = null;
-      kp.forEach(function(k) { if (k.info) return; var gap = k.v / KPI_TARGETS[k.k]; if (gap < 1 && (!worst || gap < worst.gap)) worst = { k:k, gap:gap }; });
+      // Where I'm stuck = worst stage conversion vs target
+      var worst = null;
+      STAGES.forEach(function(st, i) {
+        if (!i) return;
+        var prev = F.reached[STAGES[i - 1].n]; if (!prev) return;
+        var conv = F.reached[st.n] / prev, g = conv / STAGE_TARGET[st.n];
+        if (g < 1 && (!worst || g < worst.g)) worst = { g:g, from:STAGES[i - 1].t, to:st.t, conv:conv, tgt:STAGE_TARGET[st.n], n:F.reached[st.n], prev:prev };
+      });
       document.getElementById('exec-target-strip').innerHTML =
         '<div class="grid grid-cols-1 lg:grid-cols-12 gap-2">' +
           '<div class="lg:col-span-7 rounded-xl p-3 bg-[#370C0E] text-[#FBF4D7] space-y-1">' +
-            '<div class="text-[10px] font-extrabold uppercase text-[#D9B25B]">Today &middot; ' + EXEC_REP + ' &middot; ' + fmtN(s.tot) + ' leads</div>' +
-            '<div class="text-sm font-extrabold">Call <span class="num">' + A.length + '</span> active leads &middot; <span class="num">' + s.aSoon + '</span> go dormant in 24h &middot; <span class="num">' + s.dormant + '</span> already dormant</div>' +
+            '<div class="text-[10px] font-extrabold uppercase text-[#D9B25B]">Today &middot; ' + EXEC_REP + ' &middot; ' + A.length + ' active leads</div>' +
+            '<div class="text-sm font-extrabold">Call <span class="num">' + callTot + '</span> &middot; <span class="num">' + rots[1][1] + '</span> leave the active funnel in 24h</div>' +
             '<div class="text-[10.5px] font-bold text-[#D9B25B] num">' + rulesText() + '</div></div>' +
           '<div class="lg:col-span-5 rounded-xl p-3 border-2 ' + (worst ? 'border-rose-300 bg-rose-50' : 'border-emerald-300 bg-emerald-50') + ' space-y-0.5">' +
             '<div class="text-[10px] font-extrabold uppercase ' + (worst ? 'text-rose-800' : 'text-emerald-800') + '">Where I\'m stuck</div>' +
-            (worst ? '<div class="text-sm font-extrabold text-slate-900">' + worst.k.from + ' &rarr; ' + worst.k.to + ': <span class="num text-rose-700">' + Math.round(worst.k.v * 100) + '%</span> <span class="text-[11px] font-bold text-slate-500 num">(target ' + Math.round(KPI_TARGETS[worst.k.k] * 100) + '%)</span></div>' +
-              '<div class="text-[10.5px] text-slate-700">' + worst.k.note + ' &middot; Fix: ' + KPI_FIX[worst.k.k] + '</div>'
+            (worst ? '<div class="text-sm font-extrabold text-slate-900">' + worst.from + ' &rarr; ' + worst.to + ': <span class="num text-rose-700">' + Math.round(worst.conv * 100) + '%</span> <span class="text-[11px] font-bold text-slate-500 num">(target ' + Math.round(worst.tgt * 100) + '%)</span></div>' +
+              '<div class="text-[10.5px] text-slate-700 num">' + worst.n + ' of ' + worst.prev + ' moved on</div>'
               : '<div class="text-sm font-extrabold text-slate-900">On target &#10003;</div>') +
           '</div></div>';
 
-      renderVFunnel('exec-active-funnel', activeSteps(s));
-      renderVFunnel('exec-dormant-funnel', dormantSteps(s));
-
-      document.getElementById('exec-kpis').innerHTML = kp.map(function(k) {
-        var up = k.info ? null : k.v >= KPI_TARGETS[k.k];
-        return '<div class="rounded-xl p-2.5 bg-white border ' + (up === null ? 'border-slate-200' : (up ? 'border-emerald-200' : 'border-rose-200')) + '">' +
-          '<div class="text-[10px] font-extrabold uppercase text-[#6E1419]">' + k.t + '</div>' +
-          '<div class="flex items-baseline gap-1.5"><span class="num text-base font-extrabold">' + Math.round(k.v * 100) + '%</span>' +
-          (up === null ? '<span class="text-[10.5px] text-slate-500">info</span>' : '<span class="num text-[10.5px] font-bold ' + (up ? 'text-emerald-700' : 'text-rose-700') + '">' + (up ? '&#9650;' : '&#9660;') + ' target ' + Math.round(KPI_TARGETS[k.k] * 100) + '%</span>') + '</div>' +
-          '<div class="num text-[10px] text-slate-500">' + k.note + '</div></div>';
-      }).join('');
-
-      srcTable('exec-src-table', mine);
+      renderFunnel('exec-funnel', A, false);
     }
 
-    // ---------------- MANAGER (all BDs, comparisons live here only) ----------------
-    function repStats(rep) {
-      var s = stats(leadsFor(rep));
-      return { rep: rep, tot: s.tot, active: s.active, dormP: ratio(s.dormant, s.tot), tap: ratio(s.tappedPast, s.assignedPast),
-               rule: ratio(s.ruleOk, s.dormant), avgD: ratio(s.dials, s.tot - s.exit), never: s.dNever, over: s.dOver,
-               reg: ratio(s.aRna + s.dRna, s.active + s.dormant), ni: s.niNoConn, conn: 0 };
+    function breakdownInline(L) {
+      var c = {}; L.forEach(function(x){ c[x.cat] = (c[x.cat] || 0) + 1; });
+      return CATS.filter(function(k){ return c[k]; }).map(function(k){ return k + ' ' + c[k]; }).join(' · ');
     }
 
+    // ---------------- MANAGER ----------------
     function renderMgrView() {
-      var all = leadsFor(null), s = stats(all);
+      var all = leadsFor(null), A = all.filter(function(x){ return x.active; });
       var U = all.filter(function(x){ return x.unassigned; });
       var uNew = count(U, function(x){ return x.h < CALL_RULES.firstCallAfterH; }), uOld = U.length - uNew;
       var uMax = U.reduce(function(m, x){ return Math.max(m, x.h); }, 0), uMin = U.length ? U.reduce(function(m, x){ return Math.min(m, x.h); }, 1e9) : 0;
-      var uDialed = count(U, function(x){ return x.d > 0; });
       var card = function(t, n, sub, tone) {
         return '<div class="rounded-xl p-2.5 border ' + (tone === 'bad' ? 'border-rose-200 bg-rose-50' : 'border-slate-200 bg-white') + '"><div class="text-[10px] font-extrabold uppercase text-[#6E1419]">' + t + '</div>' +
           '<div class="num text-lg font-extrabold">' + n + '</div><div class="text-[10.5px] text-slate-600">' + sub + '</div></div>';
       };
+      var perRep = ACTIVE_REPS.map(function(r){ return r.split(' ')[0] + ' ' + count(A, function(x){ return x.ow === r; }); }).join(' · ');
       document.getElementById('mgr-top-cards').innerHTML =
-        card('All leads', fmtN(s.tot), (GRAD_FILTER === 'all' ? 'all grades' : GRAD_FILTER) + ' · ' + (SRC_FILTER === 'all' ? 'all sources' : SRC_FILTER)) +
+        card('Active pipeline', fmtN(A.length), perRep) +
         card('To be assigned', fmtN(U.length), '&lt;' + CALL_RULES.firstCallAfterH + 'h (fine): <strong>' + uNew + '</strong> · ≥' + CALL_RULES.firstCallAfterH + 'h (late): <strong>' + uOld + '</strong>' + (U.length ? ' · waiting ' + Math.floor(uMin / 24) + '–' + Math.floor(uMax / 24) + ' days' : ''), uOld ? 'bad' : '') +
-        card('Active pipeline', fmtN(s.active), 'assigned, ' + CALL_RULES.firstCallAfterH + '–' + CALL_RULES.activeWindowH + 'h, &lt;' + CALL_RULES.maxAttempts + ' attempts') +
-        card('Dormant', fmtN(s.dormant), pc(s.dormant, s.tot - s.unassigned) + ' of assigned · never connected', 'bad') +
-        card('Exit · NI (0 connects)', fmtN(s.exit), 'marked Not Interested without a conversation', s.exit ? 'bad' : '');
+        card('Slice', '<span class="text-[12px] font-bold" style="font-family:inherit">' + [GRAD_FILTER, CAT_FILTER, SRC_FILTER].map(function(v, i){ return v === 'all' ? ['All grades','All categories','All sources'][i] : v; }).join(' · ') + '</span>', 'filters applied to every count');
 
-      renderRepFunnel('mgr-active-funnel', activeSteps);
-      renderRepFunnel('mgr-dormant-funnel', dormantSteps);
-      srcTable('mgr-src-table', all);
+      renderFunnel('mgr-funnel', A, true);
 
-      // Compare
-      var opts = ACTIVE_REPS.map(function(r){ return '<option value="' + r + '">' + r + '</option>'; }).join('');
-      var selA = document.getElementById('cmp-a'), selB = document.getElementById('cmp-b');
-      selA.innerHTML = opts; selB.innerHTML = opts; selA.value = CMP_A; selB.value = CMP_B;
-      var list = ACTIVE_REPS.map(repStats), A = repStats(CMP_A), B = repStats(CMP_B), avg = {};
-      ["tot","active","dormP","tap","rule","avgD","never","over","reg","ni","conn"].forEach(function(k){ avg[k] = list.reduce(function(a, x){ return a + x[k]; }, 0) / list.length; });
-      var fmt = function(v, t) { return t === "p" ? Math.round(v * 100) + "%" : (Math.round(v * 10) / 10); };
-      var tone = function(v, a, dirn) {
-        if (!dirn) return '';
-        var better = dirn > 0 ? v >= a * 1.05 : v <= a * 0.95, worse = dirn > 0 ? v < a * 0.95 : v > a * 1.05;
-        return better ? ' text-emerald-700 font-bold' : (worse ? ' text-rose-700 font-bold' : '');
-      };
-      var rows = [
-        ["Leads", "tot", "n", 0], ["Active pipeline", "active", "n", 0], ["Dormant % of leads", "dormP", "p", -1],
-        ["Tapped %", "tap", "p", 1], ["3-attempt rule kept (dormant)", "rule", "p", 1], ["Avg attempts per lead", "avgD", "n", 0],
-        ["Dormant, never tapped", "never", "n", -1], ["Dialed beyond cap", "over", "n", -1], ["Connect %", "conn", "p", 1],
-        ["Self-registered %", "reg", "p", 0], ["NI with 0 connects", "ni", "n", -1]
-      ];
-      document.getElementById('mgr-compare').innerHTML = '<table class="data-tbl"><thead><tr><th>Metric (from CSV)</th><th>' + A.rep + '</th><th>' + B.rep + '</th><th>Team Avg</th></tr></thead><tbody>' +
-        rows.map(function(m) {
-          return '<tr><td class="font-semibold">' + m[0] + '</td><td class="num' + tone(A[m[1]], avg[m[1]], m[3]) + '">' + fmt(A[m[1]], m[2]) + '</td>' +
-            '<td class="num' + tone(B[m[1]], avg[m[1]], m[3]) + '">' + fmt(B[m[1]], m[2]) + '</td><td class="num font-bold">' + fmt(avg[m[1]], m[2]) + '</td></tr>';
-        }).join('') + '</tbody></table>';
-
-      // Calling rules
       var inp = function(k, lbl, unit) {
         return '<label class="flex items-center justify-between gap-2"><span class="font-semibold text-slate-700">' + lbl + '</span>' +
           '<span class="flex items-center gap-1"><input type="number" min="1" value="' + CALL_RULES[k] + '" onchange="setCallRule(\'' + k + '\', this.value)" class="w-16 border border-slate-300 rounded-lg px-2 py-1 num font-bold text-right"/><span class="text-slate-500 w-14">' + unit + '</span></span></label>';
       };
       document.getElementById('mgr-rules').innerHTML =
-        inp('firstCallAfterH', 'Cooling: no call before', 'hours') +
-        inp('activeWindowH', 'Dormant after', 'hours') +
+        inp('firstCallAfterH', 'Cold window: no call before', 'hours') +
+        inp('activeWindowH', 'Active funnel window', 'hours') +
         inp('maxAttempts', 'Max call attempts', 'attempts') +
-        '<div class="text-[10.5px] text-slate-500 pt-1 border-t border-slate-200">Changing a rule re-buckets every CSV lead live (Cooling / Active / Dormant, Call Today, rotting) and updates the copy in Sections 01, 02 &amp; 04. Stages after a connect (Connected, Quality Conv) will be filled by the AI call mapper from call recordings.</div>';
+        '<div class="text-[10.5px] text-slate-500 pt-1 border-t border-slate-200">Changing a rule re-maps every CSV lead live (1a Cold → 1b Ready → 2x attempts → out of the active funnel) and updates the copy in Sections 01, 02 &amp; 04.</div>';
 
-      // Sanity check (all counted from the CSV, ignores filters)
       var raw = LEADS.map(leadClass);
       var lines = [
-        ["ok",  "Every number on this page is counted lead-by-lead from the CSV (" + fmtN(LEADS.length) + " leads, 0 duplicates). Snapshot = latest timestamp in the file: " + CSV_FLAGS.snapshot + "."],
-        ["info","All " + fmtN(LEADS.length) + " leads are <code>Not Connected · DNP</code>, MAT = TNB, App = Not Started — so Connected / Quality Conv / Attended are 0 in this export, not missing."],
+        ["ok",  "Every number is counted lead-by-lead from the CSV (" + fmtN(LEADS.length) + " leads, 0 duplicates). Snapshot = latest timestamp in the file: " + CSV_FLAGS.snapshot + "."],
+        ["info","All " + fmtN(LEADS.length) + " leads are <code>Not Connected · DNP</code> → Connected, Quality Conv, Joined and Attended are a real 0. RNA = registered for the session, did not attend (shown as 5d)."],
         ["info","CSV has no assignment timestamp → hours are counted from <code>Created At</code>."],
-        ["bad", fmtN(raw.filter(function(x){ return x.unassigned; }).length) + " leads are owned by <code>Mesa School of Business</code> (= To Be Assigned), yet " + fmtN(count(raw, function(x){ return x.unassigned && x.d > 0; })) + " of them already show DNP attempts."],
-        ["bad", fmtN(count(raw, function(x){ return x.d > 0 && !x.hasCall; })) + " leads have a DNP counter but no <code>Last Call Date</code> (incl. " + count(raw, function(x){ return x.src === 'School Fair' && !x.hasCall; }) + " of " + count(raw, function(x){ return x.src === 'School Fair'; }) + " School Fair leads)."],
-        ["bad", fmtN(count(raw, function(x){ return x.d === 0 && x.hasCall; })) + " leads have DNP counter 0 but a <code>Last Call Date</code>."],
-        ["bad", fmtN(count(raw, function(x){ return x.ni; })) + " leads marked Not Interested with 0 connects."],
-        ["bad", fmtN(count(raw, function(x){ return x.d > 3; })) + " leads dialed more than 3 times."],
-        ["warn", CSV_FLAGS.utmRaw + " raw UTM spellings cleaned into " + SOURCES.length + " sources (e.g. igmeta-ads, {{site_source_name}}meta-ads → Meta Ads). " + CSV_FLAGS.srcBucketMismatch + " leads have a Source Bucket that contradicts their UTM; " + CSV_FLAGS.leadSourceBlank + " have a blank Lead Source."],
-        ["warn", fmtN(CSV_FLAGS.phoneMinus) + " phone numbers are stored with a leading '-' (dialer/export format issue)."]
+        ["bad", fmtN(count(raw, function(x){ return x.unassigned; })) + " leads are owned by <code>Mesa School of Business</code> (= To Be Assigned), yet " + fmtN(count(raw, function(x){ return x.unassigned && x.d > 0; })) + " of them already show DNP attempts."],
+        ["bad", fmtN(count(raw, function(x){ return x.d > 0 && !x.hasCall; })) + " leads have a DNP counter but no <code>Last Call Date</code>; " + fmtN(count(raw, function(x){ return x.d === 0 && x.hasCall; })) + " have DNP 0 but a call date."],
+        ["bad", fmtN(count(raw, function(x){ return x.ni; })) + " leads marked Not Interested with 0 connects; " + fmtN(count(raw, function(x){ return x.d > 3; })) + " dialed more than 3 times."],
+        ["warn", CSV_FLAGS.utmRaw + " raw UTM spellings cleaned into " + SOURCES.length + " sources; " + CSV_FLAGS.srcBucketMismatch + " leads have a Source Bucket that contradicts their UTM; " + CSV_FLAGS.leadSourceBlank + " have a blank Lead Source; " + fmtN(CSV_FLAGS.phoneMinus) + " phones start with '-'."]
       ];
       var ic = { ok: '&#10003;', info: 'i', bad: '!', warn: '!' }, cl = { ok: 'text-emerald-700', info: 'text-slate-500', bad: 'text-rose-700', warn: 'text-amber-700' };
       document.getElementById('mgr-sanity').innerHTML = lines.map(function(l) {
@@ -1469,13 +1384,35 @@
       }).join('');
     }
 
+    function renderQcDef() {
+      var row = function(n, t, tag, how) {
+        return '<div class="rounded-lg border ' + (tag === 'Mandatory' ? 'border-emerald-300 bg-emerald-50/50' : 'border-slate-200 bg-white') + ' p-2.5 space-y-0.5">' +
+          '<div class="flex items-center justify-between gap-1"><span class="font-extrabold text-slate-900">' + n + '. ' + t + '</span><span class="' + (tag === 'Mandatory' ? 'badge-good' : 'badge-neutral') + '">' + tag + '</span></div>' +
+          '<div class="text-[10.5px] text-slate-600">' + how + '</div></div>';
+      };
+      document.getElementById('qc-def').innerHTML =
+        '<div class="grid grid-cols-1 md:grid-cols-4 gap-2">' +
+          row(1, 'Context Intro', 'Mandatory', 'Student\'s school / city / goal named and connected to Mesa') +
+          row(2, 'Probe', 'Optional', 'Asked what they want and why their current route') +
+          row(3, 'Challenging Narrative', 'Optional', 'Only when it fits the student — not every call') +
+          row(4, 'Brand Proof', 'Mandatory', 'Senior from /class-profile/ or founders + 4 businesses cited') +
+        '</div>' +
+        '<div class="text-[11px] text-slate-700 pt-2 space-y-0.5">' +
+          '<div><strong>Rule:</strong> Connected call + Context Intro + Brand Proof = <strong>Stage 4 Quality Conversation</strong>. Slot agreed &rarr; <code>4a</code>, otherwise <code>4b</code>. Missing either mandatory part &rarr; stays <code>3b</code>.</div>' +
+          '<div><strong>Tracking:</strong> after each call the AI call mapper reads the transcript, marks each part pass/fail with one quote, and sets the sub-stage. Below 70% confidence the BD confirms in 1 tap; the manager spot-checks 5 calls per BD per week.</div>' +
+          '<div class="text-slate-500">CSV has no connected calls, so QC pass rates will appear once recordings flow in.</div>' +
+        '</div>';
+    }
+
     function refreshDashboard() {
       syncGradButtons();
       document.getElementById('dash-rules-chip').textContent = rulesText();
       var owner = DASH_ROLE === 'exec' ? EXEC_REP : null;
       renderFilterCards('d-grade-cards', owner, 'grade');
+      renderFilterCards('d-cat-cards', owner, 'cat');
       renderFilterCards('d-src-cards', owner, 'src');
       if (DASH_ROLE === 'exec') renderExecView(); else renderMgrView();
+      renderQcDef();
     }
 
     // Copy in Sections 01 / 02 / 04 that quotes the calling rules
