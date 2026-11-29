@@ -588,7 +588,7 @@
         </div>
         <div class="space-y-2">
           <span class="eyebrow">2 &middot; WhatsApp Dashboard (Admin Only) &middot; Template Type --&gt; Stage</span>
-          <div id="mgr-wa" class="overflow-x-auto"></div>
+          <div id="mgr-wa"></div>
         </div>
         <div class="space-y-2 max-w-xl">
           <span class="eyebrow">3 &middot; Calling Rules (Floor-Wide &middot; Edit Here)</span>
@@ -1494,7 +1494,12 @@
       { code:"T8", type:"Utility", name:"WA-5 · Post-Session MSAT Unlock (+ Email)", stg:"7", trig:"7a · Attended >=30m Verified", pos:["7a"] },
       { code:"R1", type:"Marketing", name:"Reheat · Out-of-Funnel / Low Score Drop", stg:"out", trig:"Out · 3/3 Attempts or 72h (Never Connected)", pos:["out"], }
     ];
-    var WA_COLS = [["1","1 · Assigned"],["2","2 · Tapped"],["3","3 · Connected"],["4","4 · Quality Conv"],["5","5 · Registered"],["6","6 · Joined"],["7","7 · Attended"],["out","Out of Active Funnel"]];
+    var WA_COLS = [["1","1 · Assigned"],["2","2 · Tapped"],["3","3 · Connected"],["4","4 · QC"],["5","5 · Registered"],["6","6 · Joined"],["7","7 · Attended"],["out","Out"]];
+
+    var WA_TYPE_FILTER = "all";
+    var WA_OPEN = { "Utility + Quick-Reply": true };
+    function setWaType(t) { WA_TYPE_FILTER = t; if (t !== "all") WA_OPEN[t] = true; refreshDashboard(); }
+    function toggleWaType(t) { WA_OPEN[t] = !WA_OPEN[t]; refreshDashboard(); }
 
     function renderWaDashboard(all) {
       var posCnt = {};
@@ -1502,27 +1507,47 @@
         if (x.active) posCnt[x.pos] = (posCnt[x.pos] || 0) + 1;
         else if (x.out && !x.ni) posCnt.out = (posCnt.out || 0) + 1;
       });
+      var qOf = function(t) { return t.pos.reduce(function(a, k){ return a + (posCnt[k] || 0); }, 0); };
       var types = [];
       WA_TPL.forEach(function(t){ if (types.indexOf(t.type) < 0) types.push(t.type); });
-      var head = '<tr><th>Template Type --&gt; Template</th><th>Trigger (Sub-Stage)</th>' + WA_COLS.map(function(c){ return '<th class="text-center">' + c[1] + '</th>'; }).join('') +
-        '<th>Sent</th><th>Delivered</th><th>Read</th><th>Replied</th></tr>';
+
+      // Template Type / Category filter cards
+      var cards = [["all", "All Types", WA_TPL.length, WA_TPL.reduce(function(a, t){ return a + qOf(t); }, 0)]].concat(types.map(function(ty) {
+        var L = WA_TPL.filter(function(t){ return t.type === ty; });
+        return [ty, ty, L.length, L.reduce(function(a, t){ return a + qOf(t); }, 0)];
+      }));
+      var filt = '<div class="text-[10.5px] font-extrabold text-slate-500 uppercase pb-1">Click Template Type / Category</div><div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 pb-2">' + cards.map(function(c) {
+        var act = WA_TYPE_FILTER === c[0];
+        return '<button onclick="setWaType(\'' + c[0] + '\')" class="text-left rounded-xl p-2 border cursor-pointer ' + (act ? 'bg-[#370C0E] border-[#370C0E] text-[#FBF4D7]' : 'bg-white border-slate-200 hover:border-[#6E1419] text-slate-900') + '">' +
+          '<div class="font-extrabold text-[11.5px] leading-tight">' + c[1] + '</div>' +
+          '<div class="num text-[11px]"><strong>' + c[2] + '</strong> Template' + (c[2] === 1 ? '' : 's') + ' &middot; <strong>' + fmtN(c[3]) + '</strong> in Queue</div></button>';
+      }).join('') + '</div>';
+
+      var cell = function(n, on) {
+        if (!on) return '<td class="text-center text-slate-300">·</td>';
+        return '<td class="text-center"><span class="inline-block min-w-[34px] px-1.5 py-0.5 rounded-lg font-extrabold num ' + (n ? 'bg-[#370C0E] text-[#FBF4D7]' : 'bg-slate-100 text-slate-500') + '">' + fmtN(n) + '</span></td>';
+      };
+      var head = '<tr><th>Template Type --&gt; Template</th>' + WA_COLS.map(function(c){ return '<th class="text-center whitespace-nowrap">' + (c[0] === 'out' ? 'Out' : c[1]) + '</th>'; }).join('') + '<th class="text-center">Queue</th></tr>';
       var body = '';
-      types.forEach(function(ty) {
-        body += '<tr style="background:#F8FAFC;"><td colspan="' + (WA_COLS.length + 6) + '" class="font-extrabold text-[#6E1419] uppercase text-[10.5px]">' + ty + '</td></tr>';
-        WA_TPL.filter(function(t){ return t.type === ty; }).forEach(function(t) {
-          var q = t.pos.reduce(function(a, k){ return a + (posCnt[k] || 0); }, 0), stgs = t.stg.split(',');
-          body += '<tr>' +
-            '<td><div class="font-extrabold text-slate-900 whitespace-nowrap">' + t.code + ' &middot; ' + t.name + '</div></td>' +
-            '<td><span class="badge-neutral">' + t.trig + '</span></td>' +
-            WA_COLS.map(function(c) {
-              if (stgs.indexOf(c[0]) < 0) return '<td class="text-center text-slate-300">·</td>';
-              return '<td class="text-center"><span class="inline-block min-w-[38px] px-2 py-0.5 rounded-lg font-extrabold num ' + (q ? 'bg-[#370C0E] text-[#FBF4D7]' : 'bg-slate-100 text-slate-500') + '">' + fmtN(q) + '</span></td>';
-            }).join('') +
-            '<td class="text-slate-400 text-center" colspan="4">AiSensy Webhook</td></tr>';
+      types.filter(function(ty){ return WA_TYPE_FILTER === "all" || ty === WA_TYPE_FILTER; }).forEach(function(ty) {
+        var L = WA_TPL.filter(function(t){ return t.type === ty; }), open = !!WA_OPEN[ty];
+        var tot = L.reduce(function(a, t){ return a + qOf(t); }, 0);
+        // dropdown header row = type totals per stage
+        body += '<tr onclick="toggleWaType(\'' + ty + '\')" class="cursor-pointer" style="background:' + (open ? '#FFF8F6' : '#F8FAFC') + ';">' +
+          '<td class="whitespace-nowrap"><span class="font-extrabold text-[#6E1419]">' + (open ? '&#9662; ' : '&#9656; ') + ty + '</span> <span class="badge-neutral num">' + L.length + ' Template' + (L.length === 1 ? '' : 's') + '</span></td>' +
+          WA_COLS.map(function(c) {
+            var on = L.some(function(t){ return t.stg.split(',').indexOf(c[0]) >= 0; });
+            var n = L.filter(function(t){ return t.stg.split(',').indexOf(c[0]) >= 0; }).reduce(function(a, t){ return a + qOf(t); }, 0);
+            return on ? '<td class="text-center num font-extrabold text-[#6E1419]">' + fmtN(n) + '</td>' : '<td class="text-center text-slate-300">·</td>';
+          }).join('') + '<td class="text-center num font-extrabold">' + fmtN(tot) + '</td></tr>';
+        if (open) L.forEach(function(t) {
+          var q = qOf(t), stgs = t.stg.split(',');
+          body += '<tr><td class="pl-6"><div class="font-extrabold text-slate-900 whitespace-nowrap">' + t.code + ' &middot; ' + t.name + '</div><div class="text-[10.5px] text-slate-500">Trigger: ' + t.trig + '</div></td>' +
+            WA_COLS.map(function(c){ return cell(q, stgs.indexOf(c[0]) >= 0); }).join('') + '<td class="text-center num font-bold">' + fmtN(q) + '</td></tr>';
         });
       });
-      document.getElementById('mgr-wa').innerHTML = '<table class="data-tbl">' + '<thead>' + head + '</thead><tbody>' + body + '</tbody></table>' +
-        '<div class="text-[10.5px] text-slate-500 pt-1">Cell = Leads Sitting @ Trigger Right Now (CSV, Filters Applied) = Is Template Ki Queue &middot; Sent / Delivered / Read / Replied --&gt; AiSensy Webhook Se Aayega (CSV Mein WA Data Nahi Hai) &middot; T5 = Email Only (Not Shown)</div>';
+      document.getElementById('mgr-wa').innerHTML = filt + '<div class="overflow-x-auto"><table class="data-tbl"><thead>' + head + '</thead><tbody>' + body + '</tbody></table></div>' +
+        '<div class="text-[10.5px] text-slate-500 pt-1">Click Type Row --&gt; Templates Dropdown &middot; Cell = Leads Sitting @ Trigger Right Now (CSV, Filters Applied) = Is Template Ki Queue &middot; Sent / Delivered / Read / Replied --&gt; AiSensy Webhook Se Aayega &middot; T5 = Email Only (Not Shown)</div>';
     }
 
     // ---------------- MANAGER ----------------
