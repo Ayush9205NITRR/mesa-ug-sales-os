@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mesa UG — BI Sales OS, Isolated BD Kanban &amp; HD Steep-Hill Creative | Ayush Tiwari</title>
+  <title>Mesa School of Business — Assignment | Ayush Tiwari</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root { --background: #F4F6F8; --foreground: #0F172A; --card: #FFFFFF; --border: #E2E8F0; --muted-foreground: #475569; }
@@ -161,33 +161,28 @@
 </head>
 <body class="antialiased p-4 md:p-5 space-y-4 max-w-[1430px] mx-auto">
 
-  <!-- TOP EXECUTIVE HEADER -->
-  <div class="mesa-banner rounded-2xl p-4 md:p-5 border border-amber-500/25 shadow-sm">
-    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-      <div class="space-y-1">
-        <div class="flex flex-wrap items-center gap-2 text-xs">
-          <span style="background:#D9B25B;color:#2D0A0C;" class="px-2.5 py-0.5 rounded font-extrabold uppercase">Mesa UG · BI Sales OS + Claude BD Console · Ayush Tiwari</span>
-          <span style="color:#FDE68A;" class="num font-medium">First Call Window: &gt;2h &amp; &lt;24h (Brand Premiumness) · CSV Reality: 64.1% (774/1,207) Missed &lt;24h</span>
-        </div>
-        <h1 style="color:#FBF4D7;" class="text-base md:text-lg font-extrabold tracking-tight">5-Step Cycle, 4-Part Rubric + Claude Console, Drag-Drop BI CRM, Isolated BD Kanban + Bulk AI &amp; HD Creative</h1>
+  <!-- TOP PLAIN ASSIGNMENT HEADER -->
+  <div class="mesa-banner rounded-2xl px-5 py-4 border border-amber-500/20 shadow-sm">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <div style="color:#D9B25B;" class="text-[11px] font-bold uppercase tracking-widest">Mesa School of Business &middot; UG</div>
+        <h1 style="color:#FBF4D7;" class="text-lg font-extrabold tracking-tight">Assignment &mdash; Ayush Tiwari</h1>
       </div>
 
-      <div class="flex flex-wrap items-center gap-2 text-xs">
-        <button id="btn-all-mode" onclick="toggleAllMode()" style="background:#D9B25B;color:#2D0A0C;" class="px-3.5 py-2 rounded-xl font-extrabold cursor-pointer shadow-sm">
-          View All 6 Modules Together
-        </button>
-      </div>
+      <button id="btn-all-mode" onclick="toggleAllMode()" style="background:#D9B25B;color:#2D0A0C;" class="px-3.5 py-2 rounded-xl text-xs font-extrabold cursor-pointer shadow-sm">
+        View All Sections
+      </button>
     </div>
   </div>
 
-  <!-- 6-MODULE NAVIGATION BAR (MAIN CRM + KANBAN SEPARATED FROM BI DASHBOARD PAGE!) -->
+  <!-- 6-MODULE NAVIGATION BAR -->
   <div class="flex flex-wrap gap-1.5 pb-1.5 border-b border-slate-200">
-    <button onclick="goSlide(1)" id="tab-1" class="tab-btn active">01 · 5-Step Cycle &amp; CSV First-Call</button>
-    <button onclick="goSlide(2)" id="tab-2" class="tab-btn">02 · 4-Part Rubric &amp; Claude Console</button>
+    <button onclick="goSlide(1)" id="tab-1" class="tab-btn active">01 · 5-Step Cycle</button>
+    <button onclick="goSlide(2)" id="tab-2" class="tab-btn">02 · Call Rubric &amp; BD Console</button>
     <button onclick="goSlide(3)" id="tab-3" class="tab-btn">03 · CRM Queue &amp; BD Kanban</button>
-    <button onclick="goSlide(4)" id="tab-4" class="tab-btn">04 · BI Performance Dashboard</button>
+    <button onclick="goSlide(4)" id="tab-4" class="tab-btn">04 · BI Dashboard</button>
     <button onclick="goSlide(5)" id="tab-5" class="tab-btn">05 · Reheat Playbook</button>
-    <button onclick="goSlide(6)" id="tab-6" class="tab-btn">06 · Part 2 Steep-Hill Creative (HD)</button>
+    <button onclick="goSlide(6)" id="tab-6" class="tab-btn">06 · Part 2 Creative</button>
   </div>
 
   <!-- ===================================================================== -->
@@ -719,7 +714,7 @@
 
     function goSlide(n) {
       allVisible = false;
-      document.getElementById('btn-all-mode').textContent = 'View All 6 Modules Together';
+      document.getElementById('btn-all-mode').textContent = 'View All Sections';
       for (var i = 1; i <= 6; i++) {
         document.getElementById('slide-' + i).classList.toggle('is-hidden', i !== n);
         document.getElementById('tab-' + i).classList.toggle('active', i === n);
@@ -734,7 +729,7 @@
         document.getElementById('slide-' + i).classList.toggle('is-hidden', !show);
         document.getElementById('tab-' + i).classList.toggle('active', show);
       }
-      document.getElementById('btn-all-mode').textContent = allVisible ? 'Back to Single-Tab View' : 'View All 6 Modules Together';
+      document.getElementById('btn-all-mode').textContent = allVisible ? 'Single-Tab View' : 'View All Sections';
     }
 
     // MODULE 01: 4 CLEAN CATEGORIES (4 Clean Routes)
