@@ -224,9 +224,10 @@
 
         <div class="sub-card p-3.5 space-y-1.5">
           <div class="eyebrow">2 &middot; Instant WA (T+0s)</div>
-          <div class="font-bold text-slate-900">1st Content Auto-Fires (<code>T1</code>)</div>
-          <div class="text-slate-600">&bull; Verified AiSensy WABA sends slot + <code>/class-profile/</code> senior</div>
-          <div class="text-slate-600">&bull; Quick-Reply tap opens 24h free-form window</div>
+          <div class="font-bold text-slate-900">Generic Welcome (<code>T1</code>)</div>
+          <div class="text-slate-600">&bull; Simple Welcome + Slot Buttons (No Personalization Yet)</div>
+          <div class="text-slate-600">&bull; Personalized Msg --&gt; After 1st Call (<code>T4</code>)</div>
+          <div class="text-slate-600">&bull; Student Taps Button --&gt; 24h Free Chat Open (BD Can Send Normal Personalized Msg)</div>
         </div>
 
         <div class="sub-card p-3.5 border-2 border-[#6E1419] bg-rose-50/30 space-y-1.5">
@@ -1077,7 +1078,7 @@
       var srShort = prof.senior.split('(')[0].trim();
       if (THREAD_BRANCH === 'conn') {
         var connSteps = [
-          ["T1 · WhatsApp-1 (T+0 First Content)", "Delivered ✓✓ · Seen ✓✓", "Hi " + fn + " — welcome to Mesa UG! Spotted you're from " + cur.school + " (" + cur.city + ") — " + srShort + " from our UG Class Profile is building a real startup here. Tap [Confirm " + cur.slot + "] or [Quick Question]!"],
+          ["T1 · WhatsApp-1 (T+0 Generic Welcome)", "Delivered ✓✓ · Seen ✓✓", "Hi " + fn + " — welcome to Mesa UG! Thanks for applying. Our admissions team will call you shortly. Tap [Confirm " + cur.slot + "] or [Quick Question]!"],
           ["T4 · WhatsApp-2 (Post-Call Personalized: Alumni + MSAT Gate)", "24h Human Window · Replies: " + cur.replies, "Hi " + fn + " — enjoyed our chat! Sharing " + srShort + "'s venture story from mesaschool.co/ug/class-profile + why Mesa's MSAT unlocks strictly after attending the session."],
           ["T5 · Email-1 + Calendar Invite Sent --> Calendar Invite Added ✓", "GCal RSVP Webhook --> Auto-Stage 5b", "Email + .ics sent from '" + EXEC_REP.split(' ')[0] + " · Mesa Admissions' (organizer: shreya@mesaschool.co). Student clicks 'Yes' --> CRM stage auto-flips 5a Invite Sent --> 5b Calendar Invite Added ✓!"],
           ["T6 · WhatsApp-3 (T-2h Session Scheduled)", "Utility Template (0 Block Cap)", "Reminder " + fn + " — your Mesa UG session with Shreya Ma'am is scheduled in 2 hrs (" + cur.slot + "). Keep 3 sharp questions ready!"],
@@ -1414,7 +1415,7 @@
     // ---------------- WHATSAPP DASHBOARD (ADMIN / MANAGER ONLY) ----------------
     // Template Type (WABA category) --> Stage it fires at. Queue = CSV leads sitting at that trigger right now.
     var WA_TPL = [
-      { code:"T1", type:"Utility + Quick-Reply", name:"WA-1 · Instant Intro + Senior Proof", stg:"1", trig:"1a/1b · Assigned (T+0s)", pos:["1a","1b"] },
+      { code:"T1", type:"Utility + Quick-Reply", name:"WA-1 · Generic Welcome + Slot", stg:"1", trig:"1a/1b · Assigned (T+0s)", pos:["1a","1b"] },
       { code:"T2", type:"Utility + Quick-Reply", name:"WA-DNP1 · Call-Excitement Hook", stg:"2", trig:"2a · Attempt 1 Missed", pos:["2a"] },
       { code:"T3", type:"Marketing", name:"WA-DNP2 · Alumni Clip & Stop Rule (+ Email Fallback)", stg:"2", trig:"2b · Attempt 2 Missed (Last Try Left)", pos:["2b"] },
       { code:"T4", type:"Session (24h Free-Form)", name:"WA-2 · Post-Call AI Note (Alumni + MSAT Gate)", stg:"3,4", trig:"3a / 4a · Connected / QC Done", pos:["3a","3b","3c","4a","4b"] },
